@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+.idea/
+*.iml
+**/build/
+local.properties
+*.jks
+*.keystore
+*.pem
+*.key
+.env*
+__pycache__/
+data/raw/
+data/normalized/
+dist/
+*.sqlite-wal
+*.sqlite-shm

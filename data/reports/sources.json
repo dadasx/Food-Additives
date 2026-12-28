@@ -1,0 +1,18 @@
+{
+  "pending_file": {
+    "name": "61_2.csv",
+    "sha256": "b40c8354f2c6263a063d1d0262f609f43665c4d8ddbc32c390a3560bc7487249"
+  },
+  "registry": {
+    "CX-GSFA": "https://codex.fao.org/codex-texts/codex-online-databases/gsfa",
+    "EFSA": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+    "EU-REG": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en",
+    "FAO-SPEC": "https://www.fao.org/food/food-safety-quality/scientific-advice/jecfa/jecfa-additives/online-help/en/",
+    "JECFA": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home",
+    "TW-LAW": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040084",
+    "TW-OD": "https://data.gov.tw/dataset/9640",
+    "US-FDA": "https://www.fda.gov/food/food-additives-petitions/substances-added-food-formerly-eafus",
+    "WHO-EDU": "https://www.who.int/news-room/fact-sheets/detail/food-additives"
+  },
+  "snapshots": []
+}

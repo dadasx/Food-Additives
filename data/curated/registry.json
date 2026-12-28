@@ -1,0 +1,11 @@
+{
+  "TW-OD": "https://data.gov.tw/dataset/9640",
+  "TW-LAW": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040084",
+  "CX-GSFA": "https://codex.fao.org/codex-texts/codex-online-databases/gsfa",
+  "JECFA": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home",
+  "FAO-SPEC": "https://www.fao.org/food/food-safety-quality/scientific-advice/jecfa/jecfa-additives/online-help/en/",
+  "EU-REG": "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en",
+  "EFSA": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+  "US-FDA": "https://www.fda.gov/food/food-additives-petitions/substances-added-food-formerly-eafus",
+  "WHO-EDU": "https://www.who.int/news-room/fact-sheets/detail/food-additives"
+}

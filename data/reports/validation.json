@@ -1,0 +1,24 @@
+{
+  "asset_written": false,
+  "blockers": [
+    "SOURCE_AND_LICENSE_REVIEW",
+    "NO_REVIEWED_ENTRIES",
+    "PENDING_REVIEW",
+    "TW_LAW_REVIEW",
+    "COMMON_50_NOT_VERIFIED"
+  ],
+  "content_version": "tw-d17bc3d916096842",
+  "coverage": "0",
+  "foreign_key_errors": 0,
+  "fts_rows": 0,
+  "generated_at": "1798449903025",
+  "integrity_check": "ok",
+  "reviewed_uses_and_evidence": "0",
+  "schema_version": "1",
+  "search_index_version": "1",
+  "sha256": "4573c1af0aa85e684b17acbd076a15650e29f09560a77d152fea30c04ebc87ae",
+  "sidecars": [],
+  "source_cutoff": "unknown",
+  "sources": [],
+  "status": "BLOCKED"
+}

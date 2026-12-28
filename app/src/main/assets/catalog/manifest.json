@@ -1,0 +1,17 @@
+{
+  "blockers": [
+    "NO_OFFICIAL_SNAPSHOT",
+    "NO_REVIEWED_ENTRIES",
+    "TW_LAW_REVIEW",
+    "COMMON_50_NOT_VERIFIED"
+  ],
+  "content_version": "unavailable-1",
+  "coverage": "0",
+  "generated_at": "1798445363268",
+  "reviewed_uses_and_evidence": "0",
+  "schema_version": "1",
+  "search_index_version": "1",
+  "sha256": "dabda5f1e74a65d25e225b5ac3cbda4ab35d00ee3e648944cdcc544c95b39a30",
+  "source_cutoff": "unknown",
+  "sources": []
+}

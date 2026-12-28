@@ -1,0 +1,1025 @@
+{
+  "confirmed_legal_rows": 0,
+  "continued": [
+    "16-023",
+    "17-009",
+    "17-017"
+  ],
+  "csv_rows": 804,
+  "format_differences_remaining": {},
+  "matched_by_category_and_zh": 53,
+  "rows": [
+    {
+      "csv_position": 449,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "15-001",
+      "needs_review": true,
+      "notes_page": 130,
+      "pages": [
+        130
+      ],
+      "record": "c396ddb931cc428b817a60029d6adddbebfc559f24f5580eb61382ba6ba4053f-1",
+      "sha256": "d409a07fb140a0e7c58b35d98c7bdb6287db4803659c6f92345233ec68ce3c7c"
+    },
+    {
+      "csv_position": 450,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "15-002",
+      "needs_review": true,
+      "notes_page": 130,
+      "pages": [
+        130
+      ],
+      "record": "1e849e583e73dc50469893d84acd31bb86561a4b6ba7e24832bc40d465a72361-1",
+      "sha256": "d409a07fb140a0e7c58b35d98c7bdb6287db4803659c6f92345233ec68ce3c7c"
+    },
+    {
+      "csv_position": 451,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-001",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "254d906f1f258d89684c9843b2938f8436b3b9221837a3bc7307b935ce30319f-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 452,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-002",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "71ab5a9b7700ceef2a89dbde4dfd88b761587d5f9029c7644b1b73a3f66c17bc-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 453,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-003",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "e63b6cc18bae9b7426ba41085ce742a3e2f389c4ae8018f35a9fb1866b4f3195-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 454,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-005",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "a3e0711c59b913ec998afd1d17dc207f09decb1661a55a402a2ebf048cc44e34-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 455,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-006",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "0148908af333e6e0b5450508db6c6de4b070aafafa93bbf1a60b8cbb6f4bae32-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 456,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-007",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "c940280ced31d950a5eeb7e159725ff4d3aa972e4cc572f277e4b85bfbe566ab-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 457,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-008",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "c779197fbdad43f93ce1f4bcf498e4d19696534eac01c06b59a6acc5d95ecab7-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 458,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-009",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "7eb063c55ae8ce9483d6361f0a4ea2a4cc0db4ea79e421e9c9cacbcfadc7301f-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 730,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-010",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "ffcd9b30679757b2e8a5424f7cb15944261a4cfeccef199ce8bd68c300825901-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 731,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-011",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "163b11534968f551ff1ce2cf9577e116b93b1e6c3c8f3f9ec4e0dc1e89fe142f-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 732,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-012",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        131
+      ],
+      "record": "d294c3b217aa06669538e95d34cec926a31669e1d81d936986aff4e3920457a7-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 733,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-013",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "c1533dc6ed4b684a49734e260e7ca4a09b85f6e62fde2f469e5513d9beb8bf9a-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 734,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-014",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "a0b0e2fa9905e2ad39d924fd1b002ae1e7d34384fad4e977812f8e684a914094-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 735,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-015",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "ecf66348e94308d87657dfc4924021ac6869730cb4c2346fcb42741d01e49d17-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 736,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-016",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "4c5958363ee2b9db9c703c1ff401eebef2f33b8ed4f4cab218ccbe3395eab592-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 737,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-017",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "154aa78eb0ad8a454105adfd8281f7f558ba3824f498b51287de22510a20d684-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 738,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-018",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "3c519daea70f13ef63d17f19dd00de62ceee9f71010d0c2eb160437574786898-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 739,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-019",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "a34d793832fbb491d05c707699c1e9355a703585d5fb4016608a91e05c5b54f9-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 740,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-020",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "150504df46f71f390e8bb9e67611881ec0e0c237d9a5c89e047e26bff4c6ac84-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 741,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-021",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "f856ffcb4ae8e6dbfa309260f00d4460c9c099349b44822060273b83506b2421-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 742,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-022",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132
+      ],
+      "record": "04216e56f2b405f744d1ca250057da430ce3cb383f01f4d73201a738b60fb16c-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 743,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-023",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        132,
+        133
+      ],
+      "record": "d2627156572ba75becd00a5ee1bc2a784d3992c125079f1b976b8209f408bfe0-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 744,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-024",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "6cef682baf79dff774f2d579627ee5fa8804f529eb3ed48857014e57c2f87203-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 745,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-025",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "2446ed86f3a0df57d1a2df45dcc3d19a853eda61d62780fc00864b774eb1a2da-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 746,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-026",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "428f09eeaf902e959c55cab769e0dd11c116c84d52841311ddf1d1da7502f094-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 747,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-027",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "56efcf90ef6cd879b9f6954c0aedad6267f3cd738a01bd31164db68cd073dd85-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 459,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-028",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "06ed9f3f7ecc0458d9e3bc690169f3ea3f6e7378833cc6053841338aca659764-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 762,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-029",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "a7b8aff27ad74f16e190042d3767fb67d0e354e6e4c5d8ea57b150b3ae689b0b-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 758,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-030",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "ea1e165042994b27b75200b94af553d6a64dac0ae774147d49c0d91cef41ab61-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 789,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-031",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "5c0336a4fa2ac051a27c3f17a80e3d28c91bc6e982630225539351e90c4cbe82-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 790,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-032",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "732d56425356105ebbe778909f3e4a1342c4a673ec92a0c347f865197e4d4ba0-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 791,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "16-033",
+      "needs_review": true,
+      "notes_page": 134,
+      "pages": [
+        133
+      ],
+      "record": "dfeb70ca75a50956f3680c4c438fdeac5d9969bccffe5fe273941e803f76bcbf-1",
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    {
+      "csv_position": 460,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-001",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        135
+      ],
+      "record": "a2a2c106fed3797c2b3c0836ac54b25e6e47c311ca3d7fd94135752a16c73342-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 461,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-002",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        135
+      ],
+      "record": "bd0338f5dc93dc03663a2b7359ae221d2121c143981e9a68af2de65d42e4a4c5-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 462,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-003",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        135
+      ],
+      "record": "ca38beb94f61f4032f26d6fc1add606da813181a38533389b80daaae918b98ad-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 463,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-005",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        135
+      ],
+      "record": "00e6453cf313b9d1f50b1ce1f2cac78a3713d21826414ea152e4d02c340ab672-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 464,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-006",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        135
+      ],
+      "record": "a3c3a10adb7ced5d76dcb13d49cf0edbd5ab5d83fcb0182bbd7871f75bd2af91-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 465,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-007",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        135
+      ],
+      "record": "55f0f24ed34ade662defc1cef71b5576666b4e8f303c8ceccfb48dd1c21d4dd8-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 466,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-008",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        135
+      ],
+      "record": "4f04248f6a6359dbb4ad8f75e21c0bb5c6193bd553cc496e9c41e1801b0bf8af-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 467,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-009",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        135,
+        136
+      ],
+      "record": "d96fac9e3d51b24b35c48ec8fd8c6842e0fff0d74e1d1640107470797f4b69c1-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 468,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-010",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        136
+      ],
+      "record": "8da8fc6c89f2173d7349ae6b5bec00f6d762b1cab789564aed321a159d5fbf11-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 469,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-011",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        136
+      ],
+      "record": "92c8842f188fb4a1d38eaac82d5a7b6583396ceff6ec7b777ebd5923637c8ed7-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 470,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-012",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        136
+      ],
+      "record": "e8679e54dd1c44a5606a76269b8f1fc865ef9f364cfb38eeb75f90b21b838f32-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 471,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-013",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        136
+      ],
+      "record": "098b9ad1ce6076380f08d817de62ac5af49f1dfe5694bbb4005d1866d296aff2-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 472,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-014",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        136
+      ],
+      "record": "ed1dd642c485b01cabc20903b3c3d3688cf1717fc1e060df5c753ce0e50e9961-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 748,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-015",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        136
+      ],
+      "record": "62b2d17dd4f67698a22d7acca14d9da49c2e28c182c03108fdc54e9f3a80b4af-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 749,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-016",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        136
+      ],
+      "record": "42781a16bd3467d2ca9237e509a75563ccf970e5c8e60fbcb6bab3f5f23c045b-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 750,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-017",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        136,
+        137
+      ],
+      "record": "d30090bed9b33f5e32bad075ef9c302837c1d3de1cbf7b2f9d0a9dfa0ae8a6e0-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 751,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-018",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        137
+      ],
+      "record": "e1fedf32fea12a8a71e0f9c9dd229c3f39ad5ce30d337a5cb32bee5921f0e604-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 752,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-019",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        137
+      ],
+      "record": "c99992e011723b838833df6effae167a44f1fbd03ff4af9df60383403c6dddea-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    },
+    {
+      "csv_position": 753,
+      "effective_from": null,
+      "equal_after_formatting": {
+        "english": true,
+        "notes": true,
+        "restriction": true,
+        "scope": true
+      },
+      "law_status": "unknown",
+      "locator": "17-020",
+      "needs_review": true,
+      "notes_page": 137,
+      "pages": [
+        137
+      ],
+      "record": "ddbb6186833ec4e7c20074b2c214596084bea1854940fd764432741c84158624-1",
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    }
+  ],
+  "status": "BLOCKED",
+  "without_pdf": 751
+}

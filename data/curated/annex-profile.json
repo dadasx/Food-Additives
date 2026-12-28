@@ -1,0 +1,37 @@
+{
+  "csv": {
+    "file": "61_2.csv",
+    "received_at": 1798449622645,
+    "sha256": "b40c8354f2c6263a063d1d0262f609f43665c4d8ddbc32c390a3560bc7487249"
+  },
+  "files": {
+    "15": {
+      "entries": 2,
+      "file": "附表一食品添加物使用範圍及限量 第_十五_類 載體.PDF",
+      "first_page": 130,
+      "label": "載體",
+      "pages": 1,
+      "sha256": "d409a07fb140a0e7c58b35d98c7bdb6287db4803659c6f92345233ec68ce3c7c"
+    },
+    "16": {
+      "entries": 32,
+      "file": "附表一食品添加物使用範圍及限量 第_十六_類 乳化劑.PDF",
+      "first_page": 131,
+      "label": "乳化劑",
+      "pages": 4,
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc"
+    },
+    "17": {
+      "entries": 19,
+      "file": "附表一食品添加物使用範圍及限量 第_十七_類 其他.PDF",
+      "first_page": 135,
+      "label": "其他",
+      "pages": 3,
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe"
+    }
+  },
+  "received_at": 1798449532308,
+  "reviewed_at": 1798449532308,
+  "reviewer": "Codex",
+  "scope": "僅核對附件品名及分類轉錄。未核實現行法規、原始下載網址或授權。"
+}

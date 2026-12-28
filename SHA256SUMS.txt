@@ -1,0 +1,3 @@
+22d3fe3680b0a7e4edd36f2ce383507fe640cbfad45b1bb6befc6d691fe2ac1d  FoodAdditiveGuide-v1.0.0-debug.apk
+83548905b47377e1c7d621ec55f05fd1f229581a7875494eabc04760b2d7ea49  FoodAdditiveGuide-v1.0.0-preview.1-reports.zip
+eb15c984982dcd3ed96849dc7d4c458950077e391a29c23bcb73091bf5580c54  FoodAdditiveGuide-v1.0.0-preview.1-source.zip

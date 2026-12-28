@@ -50,7 +50,12 @@ class UploadTest(unittest.TestCase):
             validate(db)
         self.assertEqual(db.execute("SELECT count(*) FROM additive_category").fetchone()[0],804)
         self.assertEqual(db.execute("SELECT count(*) FROM category").fetchone()[0],18)
-        self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='annex_name'").fetchone()[0],53)
+        self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='annex_name'").fetchone()[0],784)
+        self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='annex_candidate'").fetchone()[0],20)
+        self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='spec_section'").fetchone()[0],407)
+        self.assertEqual(db.execute("SELECT count(*) FROM source WHERE status='needs_review'").fetchone()[0],41)
+        self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='annex_name' "
+                                    "AND source_id IN (116,117,118)").fetchone()[0],53)
         self.assertNotEqual(sha((OUT/'catalog.db').read_bytes()),sha((DEST/'catalog.db').read_bytes()))
         self.assertNotIn('preview',json.loads((OUT/'manifest.json').read_text()))
         db.execute("UPDATE additive SET kind='group' WHERE id=1")

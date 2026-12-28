@@ -50,6 +50,11 @@ object Seed {
                 }
             }
             validate(db)
+            if (info.has("amendment_sha256")) {
+                val data = db.scalar("SELECT value FROM catalog_meta WHERE key='tw_changes'")
+                val sha = MessageDigest.getInstance("SHA-256").digest(data.toByteArray())
+                check(sha.joinToString("") { "%02x".format(it) } == info.getString("amendment_sha256"))
+            }
             return room
         } catch (failure: Throwable) {
             room.close()

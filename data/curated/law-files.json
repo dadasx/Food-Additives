@@ -1,0 +1,484 @@
+{
+  "filename": "食品添加劑使用範圍法規標準.7z",
+  "files": {
+    "A01": {
+      "bytes": 137082,
+      "category": "(一) 防腐劑",
+      "entries": 24,
+      "filename": "附表一食品添加物使用範圍及限量 第（一）類 防腐劑.PDF",
+      "pages": 4,
+      "printed_pages": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "sha256": "8fb69d1860421184ca3e09955def12358e452f9f019830c20120cb67d8768857",
+      "source_id": 101
+    },
+    "A02": {
+      "bytes": 43941,
+      "category": "(二) 殺菌劑",
+      "entries": 1,
+      "filename": "附表一食品添加物使用範圍及限量 第（二）類 殺菌劑.PDF",
+      "pages": 1,
+      "printed_pages": [
+        null
+      ],
+      "sha256": "17b5912e278748c2207b3c8d972e8762f107d1a19050ce2603840ac00c6ec454",
+      "source_id": 102
+    },
+    "A03": {
+      "bytes": 384280,
+      "category": "(三) 抗氧化劑",
+      "entries": 27,
+      "filename": "附表一食品添加物使用範圍及限量  第（三）類  抗氧化劑.PDF",
+      "pages": 7,
+      "printed_pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "sha256": "acb6d3cab51c0ca666ddbd442b70b95544b86c2c75912319f13bc49a620a271c",
+      "source_id": 103
+    },
+    "A04": {
+      "bytes": 123654,
+      "category": "(四) 漂白劑",
+      "entries": 9,
+      "filename": "附表一食品添加物使用範圍及限量 第（四）類 漂白劑.PDF",
+      "pages": 5,
+      "printed_pages": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sha256": "9474bf66a2c5215654191923db54157326b9bf31e990e339eb2a991372a80d2a",
+      "source_id": 104
+    },
+    "A05": {
+      "bytes": 69917,
+      "category": "(五) 保色劑",
+      "entries": 4,
+      "filename": "附表一食品添加物使用範圍及限量 第（五）類 保色劑.PDF",
+      "pages": 1,
+      "printed_pages": [
+        null
+      ],
+      "sha256": "c1cedf7ef6ed3dacc025da379950065a6ea8f2c9e932de51961f765980d2a76c",
+      "source_id": 105
+    },
+    "A06": {
+      "bytes": 356001,
+      "category": "(六) 膨脹劑",
+      "entries": 14,
+      "filename": "附表一食品添加物使用範圍及限量  第（六）類  膨脹劑.PDF",
+      "pages": 2,
+      "printed_pages": [
+        25,
+        26
+      ],
+      "sha256": "ae14d31daa218c5589c792cdd4a5b85c4165981190c59e37a8a9c2ad35159802",
+      "source_id": 106
+    },
+    "A07": {
+      "bytes": 601451,
+      "category": "(七) 品質改良用、釀造用及食品製造用劑",
+      "entries": 95,
+      "filename": "附表一食品添加物使用範圍及限量  第（七）類  品質改良用、釀造用及食品製造用劑.PDF",
+      "pages": 12,
+      "printed_pages": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "sha256": "41d0e6117617cf9c6d263bb61ca4e8025322648ccf06f390da91480e4bf79ed0",
+      "source_id": 107
+    },
+    "A08": {
+      "bytes": 1988086,
+      "category": "(八) 營養添加劑",
+      "entries": 320,
+      "filename": "附表一食品添加物使用範圍及限量  第（八）類  營養添加劑.PDF",
+      "pages": 57,
+      "printed_pages": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "sha256": "120bd8b939c08d1c17f8bc168dd6ce59c7898f9b187293176c89dcb854631f17",
+      "source_id": 108
+    },
+    "A09": {
+      "bytes": 545580,
+      "category": "(九) 著色劑",
+      "entries": 36,
+      "filename": "附表一食品添加物使用範圍及限量  第（九）類  著色劑.PDF",
+      "pages": 11,
+      "printed_pages": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "sha256": "5ec20ac0eb03a2ee79ca208c6734d04d208f8909c375b14503ebff00fd8dbda8",
+      "source_id": 109
+    },
+    "A10": {
+      "bytes": 490263,
+      "category": "(十) 香料",
+      "entries": 96,
+      "filename": "附表一食品添加物使用範圍及限量  第（十）類  香料.PDF",
+      "pages": 8,
+      "printed_pages": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "sha256": "eb8ff7eaf8dd98759f2b327f8a356a4ac3feffc5f1290bbea12da57b95fefdd6",
+      "source_id": 110
+    },
+    "A11": {
+      "bytes": 309451,
+      "category": "(十一) 調味劑",
+      "entries": 33,
+      "filename": "附表一食品添加物使用範圍及限量  第（十一）類  調味劑.PDF",
+      "pages": 3,
+      "printed_pages": [
+        115,
+        116,
+        117
+      ],
+      "sha256": "6c7a61a71dba0f688a15ba9f6ffc442a3d0bc511eb6b76f62eaf84059ebaa9d9",
+      "source_id": 111
+    },
+    "A11a": {
+      "bytes": 239090,
+      "category": "(十一之一) 甜味劑",
+      "entries": 26,
+      "filename": "附表一食品添加物使用範圍及限量  第（十一）之一類  甜味劑.PDF",
+      "pages": 5,
+      "printed_pages": [
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "sha256": "8274eadb24db0883507f1d96f940176d6bf3ced454fa1196a95f8863fb77c138",
+      "source_id": 112
+    },
+    "A12": {
+      "bytes": 379805,
+      "category": "(十二) 粘稠劑（糊料）",
+      "entries": 42,
+      "filename": "附表一食品添加物使用範圍及限量  第（十二）類  粘稠劑（糊料）.PDF",
+      "pages": 4,
+      "printed_pages": [
+        122,
+        123,
+        124,
+        125
+      ],
+      "sha256": "a4347b9d5af08b7edba46b9923852d9618ea80d79a7ee1d3beb58898ae50bfe6",
+      "source_id": 113
+    },
+    "A13": {
+      "bytes": 264833,
+      "category": "(十三) 結著劑",
+      "entries": 14,
+      "filename": "附表一食品添加物使用範圍及限量  第（十三）類  結著劑.PDF",
+      "pages": 2,
+      "printed_pages": [
+        127,
+        128
+      ],
+      "sha256": "2213ec05b2bb3e7d3bc21ce43fc6460af5a4cf8c3dc32923021ba22a1e3dfdeb",
+      "source_id": 114
+    },
+    "A14": {
+      "bytes": 352448,
+      "category": "(十四) 食品工業用化學藥品",
+      "entries": 10,
+      "filename": "附表一食品添加物使用範圍及限量  第（十四）類  食品工業用化學藥品.PDF",
+      "pages": 2,
+      "printed_pages": [
+        128,
+        129
+      ],
+      "sha256": "5dc27ae50576c851c029ba6187cf2ad4c3c6edf4364be8c3cd6f4e12dd9bb968",
+      "source_id": 115
+    },
+    "A15": {
+      "bytes": 345724,
+      "category": "(十五) 載體",
+      "entries": 2,
+      "filename": "附表一食品添加物使用範圍及限量  第（十五）類  載體.PDF",
+      "pages": 1,
+      "printed_pages": [
+        130
+      ],
+      "sha256": "d409a07fb140a0e7c58b35d98c7bdb6287db4803659c6f92345233ec68ce3c7c",
+      "source_id": 116
+    },
+    "A16": {
+      "bytes": 371685,
+      "category": "(十六) 乳化劑",
+      "entries": 32,
+      "filename": "附表一食品添加物使用範圍及限量  第（十六）類  乳化劑.PDF",
+      "pages": 4,
+      "printed_pages": [
+        131,
+        132,
+        133,
+        134
+      ],
+      "sha256": "8f3b5e1b29d2c367a7c3b6a7a0260862187e0ac8beafc2ec4581d8dd0c89acfc",
+      "source_id": 117
+    },
+    "A17": {
+      "bytes": 467741,
+      "category": "(十七) 其他",
+      "entries": 19,
+      "filename": "附表一食品添加物使用範圍及限量  第（十七）類  其他.PDF",
+      "pages": 3,
+      "printed_pages": [
+        135,
+        136,
+        137
+      ],
+      "sha256": "3d5453bf8d5f2c554a6387dac677f1c5e5daa3f415c920b7e0213e724c3ec7fe",
+      "source_id": 118
+    },
+    "B01": {
+      "bytes": 1077864,
+      "category": "(一) 防腐劑",
+      "filename": "附表二食品添加物規格 第（一）類 防腐劑.PDF",
+      "pages": 22,
+      "sha256": "c777daf3a12d017582f01361894047b9844d6010cb93f15cc1234abd65c3d94a",
+      "source_id": 201
+    },
+    "B02": {
+      "bytes": 77491,
+      "category": "(二) 殺菌劑",
+      "filename": "附表二食品添加物規格 第（二）類 殺菌劑.PDF",
+      "pages": 1,
+      "sha256": "725b3ab5a748cdabd32bc471b508dfe9e670e0d7acdb1d7e75a10d114c92c1d3",
+      "source_id": 202
+    },
+    "B03": {
+      "bytes": 820566,
+      "category": "(三) 抗氧化劑",
+      "filename": "附表二食品添加物規格  第（三）類  抗氧化劑.PDF",
+      "pages": 24,
+      "sha256": "993f659b0ae0490443702749ef79f76c15a9a83f6f3ca412f4af24811eeed342",
+      "source_id": 203
+    },
+    "B04": {
+      "bytes": 565731,
+      "category": "(四) 漂白劑",
+      "filename": "附表二食品添加物規格 第（四）類 漂白劑.PDF",
+      "pages": 8,
+      "sha256": "060487320282b83c17001e8afa81c458696a83760eb06c3ef9379d04c55f24df",
+      "source_id": 204
+    },
+    "B05": {
+      "bytes": 88979,
+      "category": "(五) 保色劑",
+      "filename": "附表二食品添加物規格 第（五）類 保色劑.PDF",
+      "pages": 4,
+      "sha256": "70316b3f7c2caa814db1f0350f7c7c80d12786ae4a62129514b34f2ce9892e93",
+      "source_id": 205
+    },
+    "B06": {
+      "bytes": 219609,
+      "category": "(六) 膨脹劑",
+      "filename": "附表二食品添加物規格 第（六）類 膨脹劑.PDF",
+      "pages": 15,
+      "sha256": "4158a7add13f57857432f36573be0c77c42a70270e89dcd4fb51ae806a29c3fe",
+      "source_id": 206
+    },
+    "B07": {
+      "bytes": 1542400,
+      "category": "(七) 品質改良用、釀造用及食品製造用劑",
+      "filename": "附表二食品添加物規格  第（七）類  品質改良用、釀造用及食品製造用劑.PDF",
+      "pages": 103,
+      "sha256": "bde234fade7a445d021c60cae06b90f6d3c56ecfbfc95daed5ef6ee6aef0203c",
+      "source_id": 207
+    },
+    "B08": {
+      "bytes": 1166553,
+      "category": "(八) 營養添加劑",
+      "filename": "附表二食品添加物規格  第（八）類  營養添加劑.PDF",
+      "pages": 110,
+      "sha256": "92ca3a00f61ae2393489974153a4105e5cefec99547276aba34493a97f531f71",
+      "source_id": 208
+    },
+    "B09": {
+      "bytes": 1056124,
+      "category": "(九) 著色劑",
+      "filename": "附表二食品添加物規格  第（九）類  著色劑.PDF",
+      "pages": 42,
+      "sha256": "7fb4dbba89181271cacec7f46e0a419649b3434910ccd882f55625ded19cc8dd",
+      "source_id": 209
+    },
+    "B10": {
+      "bytes": 1908734,
+      "category": "(十) 香料",
+      "filename": "附表二食品添加物規格  第（十）類  香料.PDF",
+      "pages": 75,
+      "sha256": "2305a6032e05baad126d8ab0b227ce0b958219476ef62fde544a165af22b12d4",
+      "source_id": 210
+    },
+    "B11": {
+      "bytes": 1037104,
+      "category": "(十一) 調味劑",
+      "filename": "附表二食品添加物規格第（十一）類調味劑.PDF",
+      "pages": 42,
+      "sha256": "58f90377df8f52dc42d4052afa9774d44c822c1c2912bf8de7a2c5bb5dc67446",
+      "source_id": 211
+    },
+    "B11a": {
+      "bytes": 1799371,
+      "category": "(十一之一) 甜味劑",
+      "filename": "附表二食品添加物規格  第（十一）之一類  甜味劑.PDF",
+      "pages": 33,
+      "sha256": "ad677803a64d7d2d0c23c2139a122b5c084320c5b38eecbee6824f99fd3ca7df",
+      "source_id": 212
+    },
+    "B12": {
+      "bytes": 1194293,
+      "category": "(十二) 粘稠劑（糊料）",
+      "filename": "附表二食品添加物規格 第（十二）類  粘稠劑（糊料）.PDF",
+      "pages": 53,
+      "sha256": "d8743b4a881ac4961a7300a54f97b1f12ed708360b33298a83dba74aeacec034",
+      "source_id": 213
+    },
+    "B13": {
+      "bytes": 503784,
+      "category": "(十三) 結著劑",
+      "filename": "附表二食品添加物規格  第（十三）類  結著劑.PDF",
+      "pages": 13,
+      "sha256": "62921549cbe762acf7b48c0dadf1a720fe0e9207a3bea90101c0977ee6260c2b",
+      "source_id": 214
+    },
+    "B14": {
+      "bytes": 152929,
+      "category": "(十四) 食品工業用化學藥品",
+      "filename": "附表二食品添加物規格 第（十四）類 食品工業用化學藥品.PDF",
+      "pages": 9,
+      "sha256": "90d2f239d07a45405892a8ddc967d8ca633a6da90e78bbad863efc81ea285ad4",
+      "source_id": 215
+    },
+    "B15": {
+      "bytes": 17879,
+      "category": "(十五) 載體",
+      "filename": "附表二食品添加物規格 第（十五）類 載體.ODT",
+      "pages": null,
+      "sha256": "2465b7362bea779547220e5aa4a5100a6767f12eab86d6e55d43564be072a725",
+      "source_id": 216
+    },
+    "B16": {
+      "bytes": 579963,
+      "category": "(十六) 乳化劑",
+      "filename": "附表二食品添加物規格  第（十六）類  乳化劑.PDF",
+      "pages": 26,
+      "sha256": "5999e0b5bb3156051c055a9c668d92f9a871e53bb021e30e79db3021ef70fe14",
+      "source_id": 217
+    },
+    "B17": {
+      "bytes": 897699,
+      "category": "(十七) 其他",
+      "filename": "附表二食品添加物規格  第（十七）類  其他.PDF",
+      "pages": 18,
+      "sha256": "e7f627d5b1ed6b9888493f08f528fbb5fd9b421336b6bd0f6eb6835238153122",
+      "source_id": 218
+    }
+  },
+  "license": null,
+  "origin": "user_upload",
+  "original_url": null,
+  "received_at": 1798462548064,
+  "sha256": "8f89d7528d96bb14627f708e21d80421720906184f3b6a1ddd8c89bb6822cbd2"
+}

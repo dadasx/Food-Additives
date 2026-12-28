@@ -1,0 +1,34 @@
+{
+  "deferred": "2027-07-01",
+  "files": {
+    "修正對照表": {
+      "file": "修正對照表.pdf",
+      "id": 302,
+      "pages": 21,
+      "received_at": 1798468948282,
+      "sha256": "daefa94bc1e8c5fc5c5e6aebe81ba54ff0688c73ea4606726474d3eda57e9dd3"
+    },
+    "修正總說明": {
+      "file": "修正總說明.pdf",
+      "id": 301,
+      "pages": 1,
+      "received_at": 1798468945536,
+      "sha256": "a8857ce316636aa737d187f59c56d39a92240107c59b79e0d1b310914244214a"
+    },
+    "修正規定": {
+      "file": "修正規定.pdf",
+      "id": 303,
+      "pages": 13,
+      "received_at": 1798468950117,
+      "sha256": "70c6f57cb52b772eaa390df8a981cb384909a3cea8f087093f1246d6d3169fce"
+    }
+  },
+  "gazette": "行政院公報第 31 卷第 83 期",
+  "indexed_at": 1798469269775,
+  "license": null,
+  "order": "衛授食字第1141300255號",
+  "origin": "user_upload",
+  "original_url": null,
+  "revision": "2025-05-07",
+  "status": "needs_review"
+}

@@ -44,6 +44,7 @@ fun Guide(vm: GuideViewModel, mode: String) {
     val nav = rememberNavController()
     val state by vm.state.collectAsStateWithLifecycle()
     val route = nav.currentBackStackEntryAsState().value?.destination?.route ?: "search"
+    val dates = rememberLawDate()
     val tab = tabs.find { it.path == route }
     fun go(path:String) {
         nav.navigate(path) {
@@ -81,6 +82,7 @@ fun Guide(vm: GuideViewModel, mode: String) {
                     Spacer(Modifier.width(10.dp))
                     Text(str(when {
                         route=="search" -> R.string.app_name
+                        route=="amendments" -> R.string.amendments
                         tab!=null -> tab.label
                         route.startsWith("detail") -> R.string.detail
                         else -> R.string.sources
@@ -88,7 +90,15 @@ fun Guide(vm: GuideViewModel, mode: String) {
                 }
                 NavHost(nav,"search") {
                     composable("search") {
-                        SearchPage(vm,state,{ nav.navigate("detail/"+Uri.encode(it)) },{ go("categories") })
+                        SearchPage(vm,state,{ nav.navigate("detail/"+Uri.encode(it)) },{ go("categories") }) {
+                            nav.navigate("amendments")
+                        }
+                    }
+                    composable("amendments") {
+                        val book = state.book
+                        if (book != null) AmendmentPage(book, dates) { nav.navigate("detail/"+Uri.encode(it)) }
+                        else if (state.phase == Phase.Error) ErrorPanel { vm.search() }
+                        else if (state.metadata.isEmpty()) Loading() else NoCatalog()
                     }
                     composable("categories") {
                         Page {
@@ -116,7 +126,7 @@ fun Guide(vm: GuideViewModel, mode: String) {
                         val id = entry.arguments?.getString("id").orEmpty()
                         LaunchedEffect(id) { vm.loadDetail(id) }
                         val detail by vm.detail.collectAsStateWithLifecycle()
-                        DetailPage(detail,state.sources, { vm.loadDetail(id) }) { nav.navigate("source/$it") }
+                        DetailPage(detail,state.sources,state.book,dates, { vm.loadDetail(id) }) { nav.navigate("source/$it") }
                     }
                     composable("source/{id}") { entry ->
                         val id=entry.arguments?.getString("id")?.toLongOrNull()
@@ -187,7 +197,7 @@ private fun Choice(label:String, active:Boolean, options:List<String>, choose:(I
 }
 
 @Composable
-private fun SearchPage(vm: GuideViewModel, state: GuideState, show:(String)->Unit, categories:()->Unit) {
+private fun SearchPage(vm: GuideViewModel, state: GuideState, show:(String)->Unit, categories:()->Unit, amendments:()->Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
     val focus = LocalFocusManager.current
     LaunchedEffect(Unit) { focus.clearFocus(force = true) }
@@ -229,6 +239,7 @@ private fun SearchPage(vm: GuideViewModel, state: GuideState, show:(String)->Uni
                     vm.search(filters=f.copy(tag=tags.getOrNull(it-1)?.name))
                 }
                 if (f!=Filters()) TextButton({vm.search("",Filters())}) { Text(str(R.string.reset)) }
+                if (state.book != null) TextButton(amendments) { Text(str(R.string.amendments)) }
                 OnlineSources()
             }
         }

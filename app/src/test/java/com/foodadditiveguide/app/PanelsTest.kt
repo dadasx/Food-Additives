@@ -26,7 +26,7 @@ class PanelsTest {
     @get:Rule val compose=createComposeRule()
     @Test fun errorRetry() {
         var retries=0
-        compose.setContent { GuideTheme(true) { DetailPage(DetailState(Phase.Error),emptyList(),{ retries++ },{}) } }
+        compose.setContent { GuideTheme(true) { DetailPage(DetailState(Phase.Error),emptyList(),null,rememberLawDate(),{ retries++ },{}) } }
         compose.onNodeWithText("重試").performClick()
         assertEquals(1,retries)
     }
@@ -38,7 +38,7 @@ class PanelsTest {
         var opened=0L
         compose.setContent {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density,2f)) {
-                GuideTheme(true) { DetailPage(DetailState(Phase.Content,d),listOf(source),{}) { opened=it } }
+                GuideTheme(true) { DetailPage(DetailState(Phase.Content,d),listOf(source),null,rememberLawDate(),{}) { opened=it } }
             }
         }
         compose.onNodeWithText(name).assertIsDisplayed()

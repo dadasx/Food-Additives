@@ -14,6 +14,64 @@ import org.robolectric.Shadows.shadowOf
 class UploadFlowTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    @Test fun settingsShowsAmendmentsSeparately() {
+        compose.waitUntil(15000) {
+            compose.mainClock.advanceTimeBy(100)
+            compose.onAllNodes(hasText("找到 730 項",substring=true)).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("settings").performClick()
+        val list = compose.onNode(hasScrollToIndexAction())
+        val dates = "第 4 條分期施行日期"
+        list.performScrollToNode(hasText(dates))
+        compose.onNodeWithText(dates).performClick()
+        compose.onNodeWithText("2018-06-19 修正 → 2019-07-01",substring=true).assertExists()
+        compose.onNodeWithText("2025-05-07 修正 → 2027-07-01",substring=true).assertExists()
+        compose.onNodeWithText("收合施行日期").performClick()
+        compose.onNodeWithText("2027-07-01",substring=true).assertDoesNotExist()
+    }
+
+    @Test fun scopedNoticeOnDetail() {
+        compose.onNode(hasSetTextAction()).performTextReplacement("棕櫚蠟")
+        compose.waitUntil(15000) {
+            compose.mainClock.advanceTimeBy(100)
+            compose.onAllNodes(hasText("找到 1 項",substring=true)).fetchSemanticsNodes().isNotEmpty()
+        }
+        val list = compose.onNode(hasScrollToIndexAction())
+        val result = hasText("棕櫚蠟") and !hasSetTextAction()
+        list.performScrollToNode(result)
+        compose.onNode(result).performClick()
+        compose.waitUntil(15000) {
+            compose.mainClock.advanceTimeBy(100)
+            compose.onAllNodes(hasText("Carnauba Wax",substring=true)).fetchSemanticsNodes().isNotEmpty()
+        }
+        list.performScrollToNode(hasText("現行規定 · 2025-05-07 起"))
+        list.performScrollToNode(hasText("木瓜之水果，用量為200 mg/kg以下",substring=true))
+        list.performScrollToNode(hasText("口香糖，用量為1,200 mg/kg以下",substring=true))
+        list.performScrollToNode(hasText("與 CSV 有文字差異",substring=true))
+    }
+
+    @Test fun amendmentsToDetailAndBack() {
+        compose.waitUntil(15000) {
+            compose.mainClock.advanceTimeBy(100)
+            compose.onAllNodes(hasText("法規修正")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("法規修正").performClick()
+        val list = compose.onNode(hasScrollToIndexAction())
+        list.performScrollToNode(hasText("全部 50"))
+        list.performScrollToNode(hasText("08-260  檸檬酸鎂"))
+        compose.onNodeWithText("08-260  檸檬酸鎂").performClick()
+        compose.waitUntil(15000) {
+            compose.mainClock.advanceTimeBy(100)
+            compose.onAllNodes(hasText("檸檬酸鎂")).fetchSemanticsNodes().isNotEmpty()
+        }
+        list.performScrollToNode(hasText("每日鎂之用量不得高於350 mg",substring=true))
+        list.performScrollToNode(hasText("查看附表一類別備註"))
+        compose.onNodeWithText("查看附表一類別備註").performClick()
+        list.performScrollToNode(hasText("特殊營養食品應先經",substring=true))
+        compose.onNodeWithContentDescription("返回").performClick()
+        compose.onNodeWithText("法規修正").assertIsDisplayed()
+    }
+
     @Test fun sourceDisclosureAndBrowserIntent() {
         compose.onNodeWithText("線上查證").performClick()
         compose.onNodeWithText("官方查詢入口").assertIsDisplayed()
@@ -32,7 +90,8 @@ class UploadFlowTest {
         compose.onNodeWithText("脂肪酸蔗糖酯").performClick()
         waitFor("品項詳情")
         waitFor("Sucrose Fatty Acid Ester")
-        list.performScrollToNode(hasText("准用狀態與施行日未知",substring=true))
+        list.performScrollToNode(hasText("個別用途的准用狀態尚未核實",substring=true))
+        list.performScrollToNode(hasText("§ 16002",substring=true))
         list.performScrollToNode(hasText(".pdf",substring=true))
         compose.onNodeWithText(".pdf",substring=true).performClick()
         val intent = shadowOf(compose.activity).nextStartedActivity

@@ -1,5 +1,70 @@
 # 驗收紀錄
 
+## 2026-12-28　v1.0.0-preview.2（10001）
+
+### P03 資料
+
+- python3 tools/catalog/amendment.py 及 python3 tools/catalog/preview.py 均 exit 0。三份修正附件共 35 頁。交叉驗證 50 個編號、150 個欄位。雙欄獨立處理跨頁。對照表的施行依據、指定食品及原件字形問題見 [核對報告](upload-report.md)。
+- python3 -m unittest discover -s tools/catalog -v，exit 0，21/21，無跳過。覆蓋 SHA-256、原件、續頁、來源定位、公布日與延後部分、19 項鎂、11 項鉬、棕櫚蠟、亞硒酸鈉及香料。對照表的數字與單位保留並核對，不作個人攝取建議。
+- 獨立目錄以 7z、CSV 與三份 PDF 重建。首次缺少 py7zr，exit 1。載入已安裝的 py7zr 1.1.0 後依 [資料工具說明](../tools/catalog/README.md) 重跑 law.py、amendment.py、preview.py，exit 0。cmp 確認 catalog.db、manifest.json、amendment-20250507.json、law-audit.json、preview-validation.json 五份完全相同。
+- python3 tools/catalog/catalog.py --file "$FILE" --format csv --gate，FILE 指向 61_2.csv。exit 2，BLOCKED，正式資料與授權、有效版本、常見用途及健康證據仍待審。asset_written=false，未替換正式庫。這 50 個修正編號與規格要求的常見用途及證據 0/50 是兩組不同的驗收項目。
+
+### P04、P05 主機測試
+
+完整 Gradle 命令與 APK 校驗碼見 [建置報告](build-report.md)，exit 0。JVM 與 Robolectric API 35，Debug 28/28、Release 23/23，均無跳過、錯誤或失敗。lintDebug 及 lintRelease 各 0 errors、6 warnings，均為相依套件更新提示。共用測試涵蓋修正日前無法回推、公布日起生效、延後施行前一天與當日、舊文轉歷史及新編號無舊文。Debug 測試從 Room 讀取快照，驗證所有 50 個編號在 2027-07-01 起的結果與原文，並檢查日期前後的水果、鎂、硒、香料、磷酸鈉。Compose 測試從修正清單進入檸檬酸鎂、展開類別備註、返回及從搜尋開啟棕櫚蠟，原有主題、搜尋、合法外部網址與錯誤狀態測試亦通過。
+
+### P06 兩台 API 26 x86 軟體模擬器
+
+Android 8.0，480 × 800，關閉 Wi-Fi，飛航 1，行動數據 0，預設網路 none。以下命令分別指定對應的 ANDROID_SERIAL。採用 AndroidJUnitRunner 直接執行，保留升級狀態，未另執行會卸載套件的 connectedDebugAndroidTest。
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w -r com.foodadditiveguide.app.test/androidx.test.runner.AndroidJUnitRunner
+adb shell am start -n com.foodadditiveguide.app/.MainActivity
+```
+
+1. Guide26FirstUpload 由工程版 10000（tw-index-876e038e）覆蓋至 10001。兩次安裝均成功。首次讀取時畫面仍顯示「正在讀取」，此時擷取的資料仍是舊版，不列作成功。完整啟動後重新取樣，讀得 tw-index-3cbd3e9c。升級前後 additive、category、additive_category、search_document 四表逐列一致。
+2. 儀器測試 exit 0，OK (5 tests)，99.67 秒。驗證原生 SQLite 與 FTS、外鍵、深色設定、快速導覽、非空種子庫與實際修正資料。
+3. 獨立測試機 Guide26LawTest 僅移除先前的專用測試副本，確認套件不存在及無網路。adb install 不帶 -r 回報 Success，第一次啟動讀到 730 組與修正入口。啟動前後均無網路。兩機開機時 Android System UI 曾提示無回應，選擇等待後確認畫面可操作。這個系統程序的提示發生在軟體模擬環境，未以此估算實機效能。
+4. 兩機皆從 run-as 讀回目錄及 WAL，integrity_check 為 ok、外鍵無錯。實際目錄的中繼資料、50 個修正編號、730 組名稱、804 筆分類關聯、18 類、730 筆搜尋文件、41 來源與 2,799 筆出處關聯均和 APK 內資產吻合。
+5. 手動點選「含尚未生效 37」，進入 07-071，確認列舉水果標示自 2025-05-07 起，糖果等新限量仍標示尚未生效。由日期選擇器選 2027-07-01 後，新限量改列現行、舊文列歷史。返回清單後日期維持 2027-07-01，待生效數為 0。按「回到今天」後回到台灣當天 2026-12-28，待生效數還原為 37。見 [篩選](screenshots/changes.png)、[施行前](screenshots/periods.png)、[施行後](screenshots/cutover.png)。
+
+### 尚未驗收
+
+正式內容、正式簽章與通路發布仍 BLOCKED。其餘 NOT RUN 包括 Android 17、主流實機、TalkBack、平板、實機 p95 效能、全量別名與識別碼、官方站點回應及最新版本覆核。既有缺口詳見 [驗收矩陣](acceptance.md)。舊報告的檔名和測試數對應其各自版本。
+
+## 過往紀錄
+
+## 2026-12-28　完整附表與分期施行　1b55eed 工作樹
+
+### P03　附件與資料閘
+
+- 先以 py7zr 校驗並解開使用者交付的 7z，逐檔核對 SHA-256。python3 tools/catalog/law.py、python3 tools/catalog/preview.py 各 exit 0。804 筆全數對帳，92 筆跨頁，四項格式化文字均相符 620 筆。全批結果與假設見 upload-report.md。Debug 索引 730 組，FTS 730 筆，integrity_check ok，外鍵錯誤 0，沒有 WAL 或 SHM 旁檔。
+- 另將原始碼包解開至獨立目錄，使用 law.py --archive "$ARCHIVE" --csv "$FILE" 及 preview.py 由原件重建，再以 cmp 比對 Debug catalog.db 與 law-audit.json，均逐位元一致，exit 0。
+- python3 -m unittest discover -s tools/catalog -v 首次 exit 1，新測試跳過條件誤用路徑下標。修正後 exit 0，17/17，含原件核對、名稱前綴、跨頁、編號、重複標頭、延後日期邊界及例外條件檢查。
+- python3 tools/catalog/law_workbook.py dist/law/annex-comparison.xlsx exit 0，重開工作簿驗證 6 張表、804 筆、144 個差異欄位或去重備註、15 個施行範圍、513 個標頭、36 筆檔案及無公式。核對表與公開程式碼分開。
+- curl -fsSL 讀取全國法規資料庫 L0040084，普通及提高權限均 exit 22，403。使用者提供的第 1 至 4 條與生效說明保留轉錄狀態。python3 tools/catalog/catalog.py --file "$FILE" --format csv --gate exit 2，來源、授權、品項逐筆審核、法規版本與常見用途證據仍 BLOCKED。FILE 為相同內容的 61_2.csv。validation.json 的 asset_written=false，無寫入正式庫。
+
+### P04、P05　主機
+
+- 完整 Gradle 命令見 build-report.md。第一次 Debug 21/22，UploadFlowTest 同時找到搜尋欄與結果的「棕櫚蠟」。選取結果列時排除編輯欄，保留提示、日期及來源斷言，增測設定時間表展開收合。
+- 重跑 exit 0。Debug 23/23，Release 19/19，均 0 failures、0 errors、0 skipped。兩個 lint 各 0 errors、6 項版本更新提醒。Robolectric API 35，Room / SQLite 查驗舊版 53 個定位仍保留，另確認附表二 § 16002、三個限定用途及 2022 年例外。既有搜尋、分類、分頁、未知欄位與網址限制測試通過。
+
+### P06　Android 8.0 API 26 x86，480 × 800，TCG
+
+- Guide26FirstUpload 先讀得 tw-index-f4f70b0a，730 組、53 筆附表一。adb install -r Debug 及 adb install -r -t 測試 APK 都為 Success。飛航開、行動數據關、Wi-Fi disabled，預設網路 none。
+- 首次截圖遇 Android System UI 無回應，當時資料仍是先前版本。選擇等待。adb shell am instrument -w -r com.foodadditiveguide.app.test/androidx.test.runner.AndroidJUnitRunner 通過 5/5，85.358 秒，檢查 runner 成功字串 exit 0。包含原生 FTS 與外鍵、深色、快速導覽、非空 seed 及附件索引查詢。未使用會卸載 App 的 Gradle 連線包裝命令。
+- 再次啟動確認裝置目錄已更新至 tw-index-876e038e，integrity_check ok、foreign_key_check 無錯。比對更新前後 additive、category、additive_category、search_document 四表完全相同。新庫有 784 筆品名相符、20 筆候選、407 筆規格定位及 564 筆去重施行提示關聯。飛航時搜尋 Carnauba 得到棕櫚蠟一項，畫面可見差異、兩個施行日期與 § 07071。截圖及初次問題見報告壓縮檔。
+- 全新專用 AVD Guide26LawTest。首次設定飛航時系統拒絕直接廣播，Wi-Fi 仍連線，這次安裝不列入驗收。等待 System UI 恢復，在裝置設定關閉 Wi-Fi。僅移除這台新建測試機尚未啟動的測試副本。確認沒有套件、飛航 1、行動數據 0、Wi-Fi disabled、預設網路 none 後，adb install 不帶 -r 回報 Success。首次啟動畫面顯示 730 項，裝置庫完整性 ok，內容版本和兩附表筆數相符，啟動後複核仍無網路。驗收腳本 exit 0。
+
+### 驗收界線
+
+- 未通過正式資料閘，804 筆仍待審，健康用途與證據 0/50。已整理施行日期，尚缺前版對照及完整法規效力審查。未驗證外部規格檔實際下載。未增加健康、ADI、E 或 INS 主張。
+- NOT RUN 包括本次未簽 R8 產物安裝、正式簽章與發行、Android 17、主流實機效能與人工 TalkBack 等。其餘缺口見 acceptance.md。
+
+## 歷史紀錄　preview.1 及先前工程版
+
 ## 2026-12-28　使用者附件　P03–P06
 
 以本次 build-report.md 及 upload-report.md 所列 SHA-256 為準。原始紀錄見報告壓縮檔 annex/、jvm/ 及 data/。先前空庫失敗保留在歷史區。

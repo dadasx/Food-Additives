@@ -13,7 +13,8 @@ data class Request(val query: String = "", val filters: Filters = Filters(), val
 data class GuideState(
     val request: Request, val phase: Phase = Phase.Initial,
     val hits: Results = Results(emptyList(),0), val categories: List<CategoryCount> = emptyList(),
-    val metadata: Map<String,String> = emptyMap(), val sources: List<Source> = emptyList()
+    val metadata: Map<String,String> = emptyMap(), val sources: List<Source> = emptyList(),
+    val book: AmendmentBook? = metadata["tw_changes"]?.let(::readAmendments)
 )
 data class DetailState(val phase: Phase = Phase.Initial, val item: Detail? = null)
 

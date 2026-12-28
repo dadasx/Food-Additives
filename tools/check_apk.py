@@ -25,7 +25,7 @@ run('zipalign','-c','-P','16','4')
 root=ET.fromstring(run('apkanalyzer','manifest','print'))
 a='{http://schemas.android.com/apk/res/android}'
 require(root.get('package')=='com.foodadditiveguide.app','package')
-require(root.get(a+'versionCode')=='10000' and root.get(a+'versionName')=='1.0.0','version')
+require(root.get(a+'versionCode')=='10001' and root.get(a+'versionName')=='1.0.0-preview.2','version')
 sdk=root.find('uses-sdk')
 require(sdk.get(a+'minSdkVersion')=='26' and sdk.get(a+'targetSdkVersion')=='36','SDK')
 perms={x.get(a+'name') for x in root if x.tag.startswith('uses-permission')}
@@ -51,7 +51,7 @@ with zipfile.ZipFile(path) as apk:
     if not debug:
         require('preview' not in info and b'upload_names' not in asset,'debug preview in release')
     elif 'preview' in info:
-        require(info['preview']=='upload_names' and 'DEBUG_NAME_INDEX_ONLY' in info['blockers'],'preview disclosure')
+        require(info['preview']=='upload_names' and 'DEBUG_PREVIEW_ONLY' in info['blockers'],'preview disclosure')
     print('DB',len(asset),info['sha256'],info['content_version'],info['blockers'])
     for n in apk.namelist():
         if n.startswith(('lib/arm64-v8a/','lib/x86_64/')) and n.endswith('.so'):

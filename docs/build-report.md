@@ -1,4 +1,54 @@
-# Food Additive Guide 1.0.0 建置報告
+# Food Additive Guide 建置報告
+
+## 2026-12-28　v1.0.0-preview.2
+
+以 1b55eed 為基準，applicationId 為 com.foodadditiveguide.app，versionName 1.0.0-preview.2，versionCode 10001。支援 API 26 以上，compile 與 target SDK 36，JDK 17，Gradle 8.13，Build Tools 35.0.0。依賴鎖檔沿用。安裝檔在 GitHub 的 downloads-v1.0.0-preview.2 分支及本機 dist/github/v1.0.0-preview.2/。
+
+```bash
+source /workspace/android/activate
+./gradlew :app:assembleDebugAndroidTest :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease --offline --continue --console=plain
+python3 tools/check_apk.py app/build/outputs/apk/debug/app-debug.apk
+python3 tools/check_apk.py --unsigned app/build/outputs/apk/release/app-release-unsigned.apk
+```
+
+完整 Gradle 命令 exit 0，3 分 25 秒，158 項任務，67 項執行、91 項無變更。兩個套件檢查皆 exit 0。apksigner verify --verbose --print-certs 通過，SDK Android Debug 憑證 SHA-256 為 91d2633d2bf31c702e7d7e247f515d1c0a1697d07ec6eb28deda8b1b6a4c3646，APK Signature Scheme v2。兩變體均經 aapt、apkanalyzer、zipalign、CRC、資料資產與 16 KB 原生程式庫對齊檢查。無 android.permission.* 權限，僅 MainActivity 對外，未見金鑰或 fixture。Debug 與 Release 目錄隔離。
+
+|檔案|bytes|SHA-256|用途|
+|---|---:|---|---|
+|FoodAdditiveGuide-v1.0.0-preview.2-debug.apk|13414493|2d1480ba85607d7599a2ee13bba987903d196750e38f7814ea68333a7eef4f77|可安裝，SDK 測試簽章|
+|app/build/outputs/apk/release/app-release-unsigned.apk|1804085|f7e3e41c060d33ffcb1a0ac1d34dfe0de1482acb1abf16c51c90675fcd1e0b58|R8，正式資料閘未通過，未簽署，不可安裝|
+|app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk|1171246|6b190ea73bad55732e70aa4b653481d94f1ded1125d1b11973cf10050a445176|AndroidJUnitRunner|
+|app/src/debug/assets/catalog/catalog.db|1536000|188b9d7781da95d01b4c487963ed08a4fffd06e3c16980f6df37a4504ba54d3c|tw-index-3cbd3e9c，schema 1，FTS 版 1|
+|app/src/main/assets/catalog/catalog.db|253952|dabda5f1e74a65d25e225b5ac3cbda4ab35d00ee3e648944cdcc544c95b39a30|unavailable-1，未載入預覽資料|
+
+無正式金鑰，未發布未簽署的 Release 套件或提交至商店。GitHub 附件主機 uploads.github.com 連線回覆 403，預發布頁連至版本下載分支。下載 ZIP 和 APK 請依該分支 SHA256SUMS.txt 驗證。建置時間及位元組數只代表此次建置。
+
+## 先前工程紀錄
+
+## 2026-12-28　附表與分期施行索引　未發布
+
+基於 1b55eed 工作樹，com.foodadditiveguide.app，1.0.0 (10000)，minSdk 26，compile/targetSdk 36。JDK 17、Gradle 8.13，詳見 toolchain.md。維持原工程版號，改用內容版本 tw-index-876e038e 觸發目錄更新。裝置無需卸載原測試版。
+
+```bash
+source /workspace/android/activate
+./gradlew :app:assembleDebugAndroidTest :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease --offline --continue --console=plain
+python3 tools/check_apk.py app/build/outputs/apk/debug/app-debug.apk
+python3 tools/check_apk.py --unsigned app/build/outputs/apk/release/app-release-unsigned.apk
+```
+
+第一次 Gradle 執行 exit 1，原因為一項新增的畫面測試誤選搜尋框。修正後同命令 exit 0，35 秒，158 個任務，其中 8 個執行、150 個無變更。兩個套件檢查各 exit 0。CRC、清單、私鑰、fixture、資產一致性、16 KB zipalign 與 ELF 對齊皆通過。無 android.permission.*，僅 MainActivity 對外。Debug 使用 SDK 測試憑證，apksigner 驗證 v2 簽章通過，憑證 SHA-256 為 91d2633d2bf31c702e7d7e247f515d1c0a1697d07ec6eb28deda8b1b6a4c3646。
+
+|檔案|bytes|SHA-256|用途|
+|---|---:|---|---|
+|dist/law/FoodAdditiveGuide-1.0.0-law-debug.apk|13866218|afbec8e414b9a558e70f05813e3337b8c8e0e4b2fef5e94cb03979871909078d|可安裝，API 26 離線新裝及覆蓋通過|
+|dist/law/FoodAdditiveGuide-1.0.0-release-unsigned.apk|1778553|489357e2e5c7b384a143259160eb00660822bb3e95b3184a4552006e839e4b2a|R8 未簽署，無正式資料，不可直接安裝|
+|app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk|1168372|98c16436d93696eea32b3f5f9518bb1615cf27dce956ad4deaa1d1794b4fec45|AndroidJUnitRunner 測試 APK|
+|app/src/debug/assets/catalog/catalog.db|1613824|876a665ff673966df6c8c04f23dbb9eb7047054baf47d185c2176f48bdc2b76a|Debug，schema 1，索引版 1|
+|app/src/main/assets/catalog/catalog.db|253952|dabda5f1e74a65d25e225b5ac3cbda4ab35d00ee3e648944cdcc544c95b39a30|Release 沿用 unavailable-1|
+
+沒有產生正式金鑰、發布或變更 GitHub preview.1。原始碼包含重建 App 所需的索引和 Gradle Wrapper。原始附件、含原文的工作表和簽章金鑰不進原始碼包。測試結果及待辦見 test-report.md。
+
+## 歷史紀錄　上一次 GitHub 版本
 
 ## 2026-12-28　附件版交付
 

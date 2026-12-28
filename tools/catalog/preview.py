@@ -2,7 +2,8 @@
 import csv
 import io
 import json
-import re
+import law
+import amendment
 import sqlite3
 import tempfile
 import uuid
@@ -10,14 +11,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
-from annex import PROFILE, FILES, checked_names, compact, reconcile, WORK
-from catalog import CUR, QA, RAW, ROOT, dump, insert, load, norm, parse, rebuild, require, schema, sha, validate
+from annex import PROFILE, checked_names, compact, reconcile, WORK
+from catalog import CUR, QA, ROOT, dump, insert, load, norm, rebuild, require, schema, sha, validate
 
 DEST = ROOT/'app/src/debug/assets/catalog'
 BASE = 'https://consumer.fda.gov.tw/Files/FoodAdditives/'
 CATEGORIES = '一 二 三 四 五 六 七 八 九 十 十一 十一之一 十二 十三 十四 十五 十六 十七'.split()
 BLOCKERS = ['USER_UPLOAD_ONLY', 'PENDING_REVIEW', 'TW_LAW_REVIEW', 'LICENSE_UNVERIFIED',
-            'COMMON_50_NOT_VERIFIED', 'DEBUG_NAME_INDEX_ONLY']
+            'COMMON_50_NOT_VERIFIED', 'DEBUG_PREVIEW_ONLY']
 
 
 def pdf_link(row):
@@ -49,15 +50,52 @@ def name_key(row):
 
 def sources():
     registry = load('registry')
-    for code, spec in [('0', PROFILE['csv']), *FILES.items()]:
-        od = code == '0'
-        yield dict(id=1 if od else int(code), authority='使用者提供的附件', jurisdiction='TW',
-                   title=spec['file'] if od else f"附表一 · 第 {code} 類 {spec['label']}",
-                   url=registry['TW-OD' if od else 'TW-LAW'], document_version=None,
-                   published_date=None, retrieved_at=spec.get('received_at', PROFILE['received_at']),
-                   license_note='授權與正式版本待查。下列連結為查證入口，原檔以 SHA-256 識別。',
-                   sha256=spec['sha256'], language='zh-TW', document_kind='CSV' if od else 'PDF',
-                   status='needs_review')
+    common = dict(jurisdiction='TW', language='zh-TW', status='needs_review',
+                  license_note='授權與正式版本待查。連結為查證入口。')
+    yield dict(**common, id=1, authority='使用者提供的附件', title=PROFILE['csv']['file'],
+               url=registry['TW-OD'], document_version=None, published_date=None,
+               retrieved_at=PROFILE['csv']['received_at'], sha256=PROFILE['csv']['sha256'], document_kind='CSV')
+    for key, spec in law.FILES.items():
+        code = '11 之 1' if key[1:]=='11a' else str(int(key[1:]))
+        table = '一' if key[0]=='A' else '二'
+        title = f"附表{table} · 第 {code} 類 {spec['category'].split(' ',1)[1]}"
+        yield dict(**common, id=spec['source_id'], authority='使用者提供的附件', title=title,
+                   url=registry['TW-LAW'], document_version=None, published_date=None,
+                   retrieved_at=law.ARCHIVE['received_at'], sha256=spec['sha256'],
+                   document_kind=Path(spec['filename']).suffix[1:])
+    yield from amendment.sources()
+    n = law.NOTICE
+    yield dict(**common, id=300, authority='使用者轉錄全國法規資料庫', title=n['title']+' · 第 1 至 4 條',
+               url=n['url'], document_version=n['revision']+' 修正', published_date=None,
+               retrieved_at=n['recorded_at'], sha256=sha((CUR/'tw-notice.json').read_bytes()),
+               document_kind='轉錄與分期施行摘要（待核實）')
+
+
+def page_range(pages):
+    return '–'.join(map(str, dict.fromkeys([pages[0],pages[-1]]))) if pages else ''
+
+
+def law_references(m, reference):
+    code, number = m['locator'].split('-')
+    category = '11 之 1' if code=='11a' else str(int(code))
+    place = f"附表一第 {category} 類 · 編號 {number} · PDF 第 {page_range(m['pages'])} 頁"
+    if m['printed_pages']:
+        place += f"（印刷第 {page_range(m['printed_pages'])} 頁）"
+    if not m['equal']['name']:
+        place += ' · 品名有異，僅為候選'
+    if not (m['equal']['scope'] and m['equal']['restriction']):
+        place += ' · 使用範圍、限量或限制與 CSV 有文字差異'
+    if not m['equal']['notes']:
+        place += ' · 類別備註與 CSV 有文字差異'
+    reference('annex_name' if m['equal']['name'] else 'annex_candidate',
+              law.FILES['A'+code]['source_id'], place)
+    if m['spec_match']:
+        spec = m['spec']
+        page = 'PDF 第 '+page_range(spec['pages'])+' 頁' if spec['pages'] else 'ODT'
+        reference('spec_section', law.FILES['B'+code]['source_id'],
+                  f"附表二第 {category} 類 · § {spec['section']} · {page}")
+    for note in m['notices']:
+        reference('tw_notice', 300, note)
 
 
 def build_index(db, rows, matches, ids, docs):
@@ -71,7 +109,7 @@ def build_index(db, rows, matches, ids, docs):
         insert(db, 'source', s)
     audit = []
     for label_key, entries in groups.items():
-        refs = [by_record[r['record']] for r in entries if r['record'] in by_record]
+        refs = [by_record[r['record']] for r in entries if by_record[r['record']]['locator'] in names]
         require(len(refs) <= 1, 'Check annex identity')
         if refs:
             name = names[refs[0]['locator']]
@@ -108,25 +146,24 @@ def build_index(db, rows, matches, ids, docs):
             link = pdf_link(row)
             if link:
                 reference('spec_pdf', 1, link)
-            m = by_record.get(entry['record'])
-            if m:
-                code, number = m['locator'].split('-')
-                pages = '–'.join(map(str, m['pages']))
-                reference('annex_name', int(code), f'附表一第 {code} 類 · 編號 {number} · 第 {pages} 頁')
+            m = by_record[entry['record']]
+            law_references(m, reference)
             audit.append(dict(position=entry['position'], record=entry['record'], **group, status='needs_review',
-                              annex=m['locator'] if m else None, spec_pdf=bool(link)))
+                              annex=m['locator'], name_match=m['equal']['name'],
+                              spec_section=m['spec_match'], spec_pdf=bool(link)))
     require(len(audit) == len(rows) == len(set(r['record'] for r in audit)), 'Row accounting')
     return sorted(audit,key=lambda r:r['position'])
 
 
 def build():
-    raw = (RAW/PROFILE['csv']['sha256']).read_bytes()
-    require(sha(raw)==PROFILE['csv']['sha256'], 'Unexpected CSV')
-    for f in FILES.values():
-        require(sha((RAW/f['sha256']).read_bytes())==f['sha256'], 'Changed PDF')
-    rows = list(parse(raw,'csv'))
-    _, matches = reconcile(rows)
-    require(all(all(m['equal_after_formatting'].values()) for m in matches), 'PDF conflict')
+    rows, matches = law.audit()
+    _, legacy = reconcile(rows)
+    require(all(all(m['equal_after_formatting'].values()) for m in legacy), 'PDF conflict')
+    by_ref = {m['locator']: m for m in matches}
+    for m in legacy:
+        current = by_ref[m['locator']]
+        require(current['record']==m['record'] and current['printed_pages']==m['pages']
+                and all(current['equal'].values()), 'Legacy reconciliation drift')
     docs = list(sources())
     ids = load('preview-ids') if (CUR/'preview-ids.json').exists() else {}
     DEST.mkdir(parents=True, exist_ok=True)
@@ -139,14 +176,20 @@ def build():
                 audit = build_index(db, rows, matches, ids, docs)
                 for field in ('id','stable_id'):
                     require(len(set(r[field] for r in ids.values())) == len(ids), 'Duplicate ID')
+                changes = amendment.attach(db, audit)
                 rebuild(db)
                 count = validate(db, name_preview=True)
                 links = db.execute("SELECT count(*) FROM content_reference WHERE field_key='spec_pdf'").fetchone()[0]
-                fingerprint = sha(json.dumps([docs, audit, checked_names(), 1],sort_keys=True).encode())
+                refs = db.execute('SELECT * FROM content_reference ORDER BY rowid').fetchall()
+                timeline = '\n\n'.join(f"{r['revision']} 修正 → {r['effective']} 施行\n{r['scope']}" for r in law.timeline())
+                fingerprint = sha(json.dumps([docs, audit, checked_names(), refs, timeline, changes],sort_keys=True).encode())
                 meta = dict(schema_version='1',content_version='tw-index-'+fingerprint[:8],
-                            generated_at=str(PROFILE['csv']['received_at']),source_cutoff='unknown',
+                            generated_at=str(amendment.PROFILE['indexed_at']),source_cutoff='unknown',
                             search_index_version='1',coverage=str(count),reviewed_uses_and_evidence='0',
-                            preview='upload_names',input_rows=str(len(rows)),matched_rows=str(len(matches)))
+                            preview='upload_names',input_rows=str(len(rows)),matched_rows=str(sum(m['equal']['name'] for m in matches)),
+                            spec_rows=str(sum(m['spec_match'] for m in matches)), tw_timeline=timeline)
+                meta['amendment_sha256']=sha(changes.encode())
+                db.execute("INSERT INTO catalog_meta VALUES ('tw_changes',?)",(changes,))
                 db.executemany('INSERT INTO catalog_meta VALUES (?,?)',meta.items())
         finally:
             db.close()
@@ -159,12 +202,13 @@ def build():
              name_zh_normalized=len({norm(e['raw']['中文品名']) for e in rows}), reviewed_law=0, **meta))
         out = io.StringIO(newline='')
         writer = csv.writer(out)
-        writer.writerow(['CSV資料列','分類','中文品名','英文品名','附表一定位','印刷頁碼','法規狀態','規格PDF候選網址（未驗證）'])
+        writer.writerow(['CSV資料列','分類','中文品名','英文品名','附表一定位','PDF 頁碼','品名比對','附表二節號','法規狀態','規格PDF候選網址（未驗證）'])
         cross = {r['record']:r for r in matches}
         for e in rows:
             r, m = e['raw'], cross.get(e['record'], {})
             writer.writerow([e['position'],r['類別'],r['中文品名'],r['英文品名'],m.get('locator',''),
-                             '–'.join(map(str,m.get('pages',[]))),'待核實',pdf_link(r) or ''])
+                             page_range(m['pages']), '相符' if m['equal']['name'] else '候選',
+                             m.get('spec',{}).get('section',''),'待核實',pdf_link(r) or ''])
         (WORK/'name-index.csv').write_bytes(out.getvalue().encode('utf-8-sig'))
         path.replace(DEST/'catalog.db')
         dump(DEST/'manifest.json',meta)

@@ -1,0 +1,435 @@
+{
+  "amended_rows": 50,
+  "files": {
+    "修正對照表": {
+      "file": "修正對照表.pdf",
+      "id": 302,
+      "pages": 21,
+      "received_at": 1798468948282,
+      "sha256": "daefa94bc1e8c5fc5c5e6aebe81ba54ff0688c73ea4606726474d3eda57e9dd3"
+    },
+    "修正總說明": {
+      "file": "修正總說明.pdf",
+      "id": 301,
+      "pages": 1,
+      "received_at": 1798468945536,
+      "sha256": "a8857ce316636aa737d187f59c56d39a92240107c59b79e0d1b310914244214a"
+    },
+    "修正規定": {
+      "file": "修正規定.pdf",
+      "id": 303,
+      "pages": 13,
+      "received_at": 1798468950117,
+      "sha256": "70c6f57cb52b772eaa390df8a981cb384909a3cea8f087093f1246d6d3169fce"
+    }
+  },
+  "matched_fields": 150,
+  "old_flavor_codes": [
+    "10-087",
+    "10-088"
+  ],
+  "old_rows": 44,
+  "rows": [
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "07-033",
+      "place": "附表一 07-033 · 對照表第 3 頁 · 修正規定第 2 頁",
+      "reason": "品名修正",
+      "stableId": "9887c1f6-d7ec-4ebd-b9ad-488d57f0c2f7"
+    },
+    {
+      "additional_start": "2025-05-07",
+      "date": "2027-07-01",
+      "key": "07-071",
+      "place": "附表一 07-071 · 對照表第 3 頁 · 修正規定第 2 頁",
+      "reason": "水果及其他用途分期施行",
+      "stableId": "2e9569ee-a03c-4b02-9c0d-05c3ea420450"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-012",
+      "place": "附表一 08-012 · 對照表第 4 頁 · 修正規定第 2–3 頁",
+      "reason": "品名修正",
+      "stableId": "73b4d643-97d2-4ba3-bde9-5a32f730edf5"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-013",
+      "place": "附表一 08-013 · 對照表第 4–5 頁 · 修正規定第 3 頁",
+      "reason": "品名修正",
+      "stableId": "3ebe9c1a-cdbe-488d-a63f-63c04f6c5857"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-029",
+      "place": "附表一 08-029 · 對照表第 5–6 頁 · 修正規定第 3 頁",
+      "reason": "品名修正",
+      "stableId": "c52d463a-92ff-40ab-829e-d272917c3362"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-064",
+      "place": "附表一 08-064 · 對照表第 6–7 頁 · 修正規定第 3 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "e5c31b6d-cc2d-4535-afa0-0a0e4339371b"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-080",
+      "place": "附表一 08-080 · 對照表第 7 頁 · 修正規定第 4 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "d0bba20a-2890-4f79-a6e5-0c8e1b7d0def"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-081",
+      "place": "附表一 08-081 · 對照表第 7–8 頁 · 修正規定第 4 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "91126533-1d38-4a87-8e86-e26a3379dec1"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-105",
+      "place": "附表一 08-105 · 對照表第 8 頁 · 修正規定第 4 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "5687c64d-38f4-4f15-bef6-bb6c262a4db9"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-106",
+      "place": "附表一 08-106 · 對照表第 9 頁 · 修正規定第 4 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "79f59bc4-0529-488b-ace7-d37101cf932a"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-108",
+      "place": "附表一 08-108 · 對照表第 9 頁 · 修正規定第 5 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "043b7239-1c21-4126-9f72-4315ea15051b"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "08-109",
+      "place": "附表一 08-109 · 對照表第 9–10 頁 · 修正規定第 5 頁",
+      "reason": "新增早產兒食品用途",
+      "stableId": "f9c018e1-7888-4333-aebb-44fe0b165612"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-255",
+      "place": "附表一 08-255 · 對照表第 10 頁 · 修正規定第 5 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "ebd804a2-ba51-40a4-84b1-f3a37b02aafb"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-256",
+      "place": "附表一 08-256 · 對照表第 10–11 頁 · 修正規定第 5 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "bf2fb7fb-af22-487e-9a8b-fdaf9099dc00"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-257",
+      "place": "附表一 08-257 · 對照表第 11 頁 · 修正規定第 5 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "12f7fa73-1c8e-4f65-9ab5-f7db5dfc56b0"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-258",
+      "place": "附表一 08-258 · 對照表第 11 頁 · 修正規定第 5–6 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "d591cb25-962a-44f4-82be-afb6f7a1e184"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-259",
+      "place": "附表一 08-259 · 對照表第 11 頁 · 修正規定第 6 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "3b1adc78-1a8c-4932-ba1d-e825cf03f69b"
+    },
+    {
+      "additional_start": "2025-05-07",
+      "date": "2027-07-01",
+      "key": "08-260",
+      "place": "附表一 08-260 · 對照表第 11–12 頁 · 修正規定第 6 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "3862bc8b-ea5e-4026-90bc-eb1d14717167"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-261",
+      "place": "附表一 08-261 · 對照表第 12 頁 · 修正規定第 6 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "6e5f6dda-86a0-4f90-b739-7199ee9d0932"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-262",
+      "place": "附表一 08-262 · 對照表第 12 頁 · 修正規定第 6 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "8a4ebda7-6a93-4efa-bdb8-a94a9938d08b"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-263",
+      "place": "附表一 08-263 · 對照表第 12 頁 · 修正規定第 6 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "4f4b56b4-92ab-452a-8a59-ebb6ff567001"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-264",
+      "place": "附表一 08-264 · 對照表第 12 頁 · 修正規定第 6 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "680da894-964f-4467-b77d-95a306775a18"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-265",
+      "place": "附表一 08-265 · 對照表第 12–13 頁 · 修正規定第 6 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "c5975d4c-906f-4228-b9c5-bccb537400e2"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-266",
+      "place": "附表一 08-266 · 對照表第 13 頁 · 修正規定第 7 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "5d9aba86-c08c-45a6-8c44-bb727a80eaa3"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-267",
+      "place": "附表一 08-267 · 對照表第 13 頁 · 修正規定第 7 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "aa0c43fb-609e-4b63-8947-6df21b7100ab"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-268",
+      "place": "附表一 08-268 · 對照表第 13 頁 · 修正規定第 7 頁",
+      "reason": "鎂的使用限量",
+      "stableId": "3951e1de-b432-41d7-bc23-7a961882e326"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-272",
+      "place": "附表一 08-272 · 對照表第 13–14 頁 · 修正規定第 7 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "d8047646-87ea-492d-8a24-4b63805300ae"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-273",
+      "place": "附表一 08-273 · 對照表第 14 頁 · 修正規定第 7 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "e73e8cdb-a470-456f-9221-a83322e6a76c"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-274",
+      "place": "附表一 08-274 · 對照表第 14 頁 · 修正規定第 7 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "a222b7c1-e13f-4cdc-8f4c-8e15be6d32e4"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-275",
+      "place": "附表一 08-275 · 對照表第 14 頁 · 修正規定第 7 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "de7f8076-4ef3-464d-9207-97c92d7bfe8f"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-276",
+      "place": "附表一 08-276 · 對照表第 14–15 頁 · 修正規定第 7 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "6f8ff78a-a9ee-44a3-9501-abface196bbb"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-277",
+      "place": "附表一 08-277 · 對照表第 15 頁 · 修正規定第 8 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "d7275641-119d-4913-85d5-0d1aeedfaea7"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-278",
+      "place": "附表一 08-278 · 對照表第 15 頁 · 修正規定第 8 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "eeee5094-4222-48f4-86e9-fdfd902ee193"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-279",
+      "place": "附表一 08-279 · 對照表第 15 頁 · 修正規定第 8 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "d3c0334a-1ab8-4a54-87ff-35430ce6d123"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-280",
+      "place": "附表一 08-280 · 對照表第 15–16 頁 · 修正規定第 8 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "74a0005f-9299-4d2c-aa9d-20a49a09249a"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "08-281",
+      "place": "附表一 08-281 · 對照表第 16 頁 · 修正規定第 8 頁",
+      "reason": "含鉬添加劑的使用範圍及限量",
+      "stableId": "c6d426d1-1f02-41f2-a3fd-1154494f3956"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-080",
+      "place": "附表一 10-080 · 對照表第 16 頁 · 修正規定第 8 頁",
+      "reason": "品名修正",
+      "stableId": "8a28b181-28f1-4e53-8103-b37cc4f5b646"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-081",
+      "place": "附表一 10-081 · 對照表第 16 頁 · 修正規定第 9 頁",
+      "reason": "品名修正",
+      "stableId": "9841babe-40b3-4c17-b639-7ae3826a3b56"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-082",
+      "place": "附表一 10-082 · 對照表第 16–17 頁 · 修正規定第 9 頁",
+      "reason": "品名修正",
+      "stableId": "cd84d161-92db-4af7-acb5-ff3607ef6fb8"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-083",
+      "place": "附表一 10-083 · 對照表第 16–17 頁 · 修正規定第 9 頁",
+      "reason": "品名修正",
+      "stableId": "7985a4ac-eaec-41a1-8acc-a3172d33565d"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-091",
+      "place": "附表一 10-091 · 對照表第 17 頁 · 修正規定第 9 頁",
+      "reason": "香料分類調整",
+      "stableId": "aae8913d-b9be-4a67-b19d-80a3cbc5a78e"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-092",
+      "place": "附表一 10-092 · 對照表第 17 頁 · 修正規定第 9 頁",
+      "reason": "香料分類調整",
+      "stableId": "2b042919-5dec-43c8-91f6-b31589b1f43f"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-093",
+      "place": "附表一 10-093 · 對照表第 17 頁 · 修正規定第 9 頁",
+      "reason": "香料分類調整",
+      "stableId": "3d459bc1-10aa-4926-aa0d-8d0243f62936"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-094",
+      "place": "附表一 10-094 · 對照表第 17 頁 · 修正規定第 9 頁",
+      "reason": "香料分類調整",
+      "stableId": "cfe7a4ac-8f01-4ba1-af51-b5982f2b835d"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-095",
+      "place": "附表一 10-095 · 對照表第 17 頁 · 修正規定第 9–10 頁",
+      "reason": "香料分類調整",
+      "stableId": "9689d7d7-663e-442a-b330-e5f00f0346b5"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-096",
+      "place": "附表一 10-096 · 對照表第 17–18 頁 · 修正規定第 10 頁",
+      "reason": "香料分類調整",
+      "stableId": "de8853d1-f97a-4cf9-b95f-e592b4bde563"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-097",
+      "place": "附表一 10-097 · 對照表第 18 頁 · 修正規定第 10 頁",
+      "reason": "香料分類調整",
+      "stableId": "cfaedfcd-aa75-4efe-8fe9-0ff520f1bbb4"
+    },
+    {
+      "additional_start": null,
+      "date": "2025-05-07",
+      "key": "10-098",
+      "place": "附表一 10-098 · 對照表第 18 頁 · 修正規定第 10 頁",
+      "reason": "香料分類調整",
+      "stableId": "4edbe3d1-8539-4f64-b7db-7d673f744aaa"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "11-016",
+      "place": "附表一 11-016 · 對照表第 19 頁 · 修正規定第 11 頁",
+      "reason": "品名修正",
+      "stableId": "20b88624-cc57-42ae-807f-9507c5ee500a"
+    },
+    {
+      "additional_start": null,
+      "date": "2027-07-01",
+      "key": "13-015",
+      "place": "附表一 13-015 · 對照表第 20 頁 · 修正規定第 12 頁",
+      "reason": "品名修正",
+      "stableId": "9887c1f6-d7ec-4ebd-b9ad-488d57f0c2f7"
+    }
+  ],
+  "status": "needs_review"
+}

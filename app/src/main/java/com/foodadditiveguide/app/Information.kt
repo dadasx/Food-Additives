@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.foodadditiveguide.app.data.*
 import com.foodadditiveguide.app.domain.RegulationEffectiveDateResolver
+import com.foodadditiveguide.app.domain.AmendmentBook
 import java.time.Instant
 import java.time.ZoneId
 
@@ -102,10 +103,25 @@ fun Settings(state:GuideState,mode:String,choose:(String)->Unit,source:(Long)->U
                     meta["content_version"] ?: unknown,meta["schema_version"] ?: unknown,
                     meta["source_cutoff"]?.takeUnless { it=="unknown" } ?: unknown,meta["coverage"] ?: unknown))
                 if (meta["preview"]=="upload_names") {
-                    Text(str(R.string.preview_stats,meta["input_rows"].orEmpty(),meta["matched_rows"].orEmpty()))
+                    Text(str(R.string.preview_stats,meta["input_rows"].orEmpty(),meta["matched_rows"].orEmpty(),
+                        meta["spec_rows"].orEmpty()))
                     PreviewNote()
                 }
                 Text(str(R.string.license))
+            }
+        }
+        meta["tw_timeline"]?.let { timeline ->
+            item {
+                var expanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+                Panel(str(R.string.law_guide)) {
+                    Text(str(R.string.law_scope))
+                    Text(str(R.string.law_note))
+                    OutlinedButton({expanded = !expanded}) {
+                        Text(str(if (expanded) R.string.law_collapse else R.string.law_timeline))
+                    }
+                    if (expanded) Text(timeline)
+                    External(R.string.law,LAW)
+                }
             }
         }
         items(state.sources) { s -> OutlinedButton({source(s.id)}) { Text(s.title) } }
@@ -176,7 +192,7 @@ private fun Rule(rule:RegulatoryRule) {
 }
 
 @Composable
-fun DetailPage(state:DetailState,sources:List<Source>,retry:()->Unit,open:(Long)->Unit) {
+fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates: LawDate,retry:()->Unit,open:(Long)->Unit) {
     val d=state.item
     val unknown=str(R.string.unknown)
     Page {
@@ -198,13 +214,33 @@ fun DetailPage(state:DetailState,sources:List<Source>,retry:()->Unit,open:(Long)
             }
         }
         if (preview) {
+            val changes = book?.entries.orEmpty().filter { it.stableId == d.additive.stableId }
+            if (book != null && changes.isNotEmpty()) {
+                amendmentDetails(book, changes, dates)
+            } else if (book != null && d.refs.any { it.fieldKey == "flavor_note" }) {
+                item { ClassNote(book.notes.getValue("10")) }
+            }
             item {
                 Panel(str(R.string.tw)) {
                     Text(str(R.string.unconfirmed_law))
-                    val matches = d.refs.filter { it.fieldKey=="annex_name" }
+                    val matches = d.refs.filter { it.fieldKey=="annex_name" || it.fieldKey=="annex_candidate" }
                     if (matches.isEmpty()) Text(str(R.string.no_annex))
                     else matches.forEach { Text(str(R.string.place,it.locator)) }
                     External(R.string.law,LAW)
+                }
+            }
+            val notes = d.refs.filter { it.fieldKey=="tw_notice" }
+            if (changes.isEmpty() && notes.isNotEmpty()) item {
+                Panel(str(R.string.law_dates)) {
+                    notes.forEach { Text(it.locator) }
+                    Text(str(R.string.law_note), style=MaterialTheme.typography.bodySmall)
+                }
+            }
+            val sections = d.refs.filter { it.fieldKey=="spec_section" }
+            if (sections.isNotEmpty()) item {
+                Panel(str(R.string.spec_annex)) {
+                    sections.forEach { Text(it.locator) }
+                    Text(str(R.string.spec_scope), style=MaterialTheme.typography.bodySmall)
                 }
             }
             val paths = d.refs.filter { it.fieldKey=="spec_pdf" && officialLink(it.locator) }

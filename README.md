@@ -2,7 +2,7 @@
 
 繁體中文 Android 查詢工具。可離線搜尋中英文品名、按分類瀏覽，並從品項詳情查看來源與附表頁碼。需要查證時，可選擇以系統瀏覽器開啟官方網站。
 
-**[下載 Android 測試版 APK](https://github.com/dadasx/Food-Additives/releases/download/v1.0.0-preview.1/FoodAdditiveGuide-v1.0.0-debug.apk)**　·　[預發布說明與 SHA-256 校驗檔](https://github.com/dadasx/Food-Additives/releases/tag/v1.0.0-preview.1)　·　[驗收報告](docs/test-report.md)
+**[下載 Android 測試版 APK](https://raw.githubusercontent.com/dadasx/Food-Additives/downloads-v1.0.0-preview.1/FoodAdditiveGuide-v1.0.0-debug.apk)**　·　[預發布說明與 SHA-256 校驗檔](https://github.com/dadasx/Food-Additives/releases/tag/v1.0.0-preview.1)　·　[驗收報告](docs/test-report.md)
 
 支援 Android 8.0 以上。這是以 SDK Debug 憑證簽署的測試版，僅供試用。正式版仍在進行資料審核。
 

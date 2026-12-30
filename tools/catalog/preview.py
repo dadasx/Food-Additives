@@ -4,6 +4,7 @@ import io
 import json
 import law
 import amendment
+import use_guide
 import sqlite3
 import tempfile
 import uuid
@@ -14,10 +15,10 @@ from urllib.parse import quote
 from annex import PROFILE, checked_names, compact, reconcile, WORK
 from catalog import CUR, QA, ROOT, dump, insert, load, norm, rebuild, require, schema, sha, validate
 
-DEST = ROOT/'app/src/debug/assets/catalog'
+DEST = CUR/'preview3'
 BASE = 'https://consumer.fda.gov.tw/Files/FoodAdditives/'
 CATEGORIES = '一 二 三 四 五 六 七 八 九 十 十一 十一之一 十二 十三 十四 十五 十六 十七'.split()
-BLOCKERS = ['USER_UPLOAD_ONLY', 'PENDING_REVIEW', 'TW_LAW_REVIEW', 'LICENSE_UNVERIFIED',
+BLOCKERS = ['PENDING_REVIEW', 'TW_LAW_REVIEW', 'SUPPLEMENT_LICENSE_REVIEW',
             'COMMON_50_NOT_VERIFIED', 'DEBUG_PREVIEW_ONLY']
 
 
@@ -52,9 +53,12 @@ def sources():
     registry = load('registry')
     common = dict(jurisdiction='TW', language='zh-TW', status='needs_review',
                   license_note='授權與正式版本待查。連結為查證入口。')
-    yield dict(**common, id=1, authority='使用者提供的附件', title=PROFILE['csv']['file'],
+    dataset = load('tw-od-9640')
+    csv = dict(common, license_note=dataset['license']['name']+' · '+dataset['license']['url'])
+    require(dataset['verification']['sha256']==PROFILE['csv']['sha256'], 'TW dataset changed')
+    yield dict(**csv, id=1, authority=dataset['authority'], title=dataset['title']+' · '+PROFILE['csv']['file'],
                url=registry['TW-OD'], document_version=None, published_date=None,
-               retrieved_at=PROFILE['csv']['received_at'], sha256=PROFILE['csv']['sha256'], document_kind='CSV')
+               retrieved_at=dataset['verification']['downloaded_at'], sha256=PROFILE['csv']['sha256'], document_kind='CSV')
     for key, spec in law.FILES.items():
         code = '11 之 1' if key[1:]=='11a' else str(int(key[1:]))
         table = '一' if key[0]=='A' else '二'
@@ -64,6 +68,7 @@ def sources():
                    retrieved_at=law.ARCHIVE['received_at'], sha256=spec['sha256'],
                    document_kind=Path(spec['filename']).suffix[1:])
     yield from amendment.sources()
+    yield from use_guide.SOURCES.values()
     n = law.NOTICE
     yield dict(**common, id=300, authority='使用者轉錄全國法規資料庫', title=n['title']+' · 第 1 至 4 條',
                url=n['url'], document_version=n['revision']+' 修正', published_date=None,
@@ -177,14 +182,15 @@ def build():
                 for field in ('id','stable_id'):
                     require(len(set(r[field] for r in ids.values())) == len(ids), 'Duplicate ID')
                 changes = amendment.attach(db, audit)
+                uses = use_guide.attach(db, rows, audit)
                 rebuild(db)
                 count = validate(db, name_preview=True)
                 links = db.execute("SELECT count(*) FROM content_reference WHERE field_key='spec_pdf'").fetchone()[0]
                 refs = db.execute('SELECT * FROM content_reference ORDER BY rowid').fetchall()
                 timeline = '\n\n'.join(f"{r['revision']} 修正 → {r['effective']} 施行\n{r['scope']}" for r in law.timeline())
-                fingerprint = sha(json.dumps([docs, audit, checked_names(), refs, timeline, changes],sort_keys=True).encode())
+                fingerprint = sha(json.dumps([docs, audit, checked_names(), refs, timeline, changes, uses],sort_keys=True).encode())
                 meta = dict(schema_version='1',content_version='tw-index-'+fingerprint[:8],
-                            generated_at=str(amendment.PROFILE['indexed_at']),source_cutoff='unknown',
+                            generated_at=str(use_guide.PROFILE['indexed_at']),use_guide_sha256=uses,source_cutoff='unknown',
                             search_index_version='1',coverage=str(count),reviewed_uses_and_evidence='0',
                             preview='upload_names',input_rows=str(len(rows)),matched_rows=str(sum(m['equal']['name'] for m in matches)),
                             spec_rows=str(sum(m['spec_match'] for m in matches)), tw_timeline=timeline)

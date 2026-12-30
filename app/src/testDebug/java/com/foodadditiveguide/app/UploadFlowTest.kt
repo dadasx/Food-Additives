@@ -14,6 +14,27 @@ import org.robolectric.Shadows.shadowOf
 class UploadFlowTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    @Test fun usesVisibleOnResultAndDetail() {
+        compose.onNode(hasSetTextAction()).performTextReplacement("果膠")
+        val list = compose.onNode(hasScrollToIndexAction())
+        compose.waitUntil(15000) {
+            compose.mainClock.advanceTimeBy(100)
+            compose.onAllNodes(hasText("找到 1 項")).fetchSemanticsNodes().isNotEmpty()
+        }
+        list.performScrollToNode(hasText("另有 1 種作用", substring=true))
+        compose.onNodeWithText("蘋果醬、無花果醬",substring=true).assertExists()
+        compose.onNodeWithText("另有 1 種作用",substring=true).performClick()
+        compose.waitUntil(15000) {
+            compose.mainClock.advanceTimeBy(100)
+            compose.onAllNodes(hasText("加拿大例子",substring=true)).fetchSemanticsNodes().size == 2
+        }
+        list.performScrollToNode(hasText("減少油水分離",substring=true))
+        compose.onNodeWithText("法式沙拉醬",substring=true).assertExists()
+        compose.onNodeWithContentDescription("返回").performClick()
+        list.performScrollToIndex(0)
+        compose.onNode(hasSetTextAction()).assertTextContains("果膠")
+    }
+
     @Test fun settingsShowsAmendmentsSeparately() {
         compose.waitUntil(15000) {
             compose.mainClock.advanceTimeBy(100)

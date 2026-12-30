@@ -1,5 +1,51 @@
 # Food Additive Guide 建置報告
 
+## 2026-12-30（台灣）　1.0.0-rc.1　10003
+
+基準 468a49f 的未提交工作樹。com.foodadditiveguide.app，minSdk 26、compileSdk 與 targetSdk 36，JDK 17、Gradle 8.13、Build Tools 35.0.0。沿用已鎖定的相依套件。原始碼包可直接用已附的 Room 資產編譯，不含下載的 SDK、私鑰或外部原始論文。
+
+```sh
+./gradlew --offline --console=plain --max-workers=2 :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease --continue
+python3 tools/check_apk.py app/build/outputs/apk/debug/app-debug.apk
+python3 tools/check_apk.py --unsigned app/build/outputs/apk/release/app-release-unsigned.apk
+```
+
+三項命令皆 exit 0。最終 Gradle 執行 3 分 35 秒。首次建置尚無本機依賴時去掉 --offline。產物在 dist/rc/，完整檔案摘要見同目錄 SHA256SUMS。
+
+| 產物 | 位元組 | SHA-256 |
+|---|---:|---|
+| FoodAdditiveGuide-v1.0.0-rc.1-debug.apk | 14,465,734 | `c3a8a2b12e062bf80912a117a7daea8a6a75f626704bddf89b87c275bbc5edba` |
+| FoodAdditiveGuide-v1.0.0-rc.1-release-unsigned.apk | 2,606,773 | `94eef4b0716a3ebdf760029600414672dd85600ad4173eba5f5d998d764eb226` |
+| catalog.db · tw-49a943674e3c | 4,165,632 | `ee7f7a09a51d5d28bcd05780bd12625fb181dc7588d0644af8cff49b76e5187c` |
+
+- Debug 通過 SDK apksigner v2 驗證。憑證 SHA-256 為 `91d2633d2bf31c702e7d7e247f515d1c0a1697d07ec6eb28deda8b1b6a4c3646`，與 preview.3 相同。原機同簽章可用 adb install -r 覆蓋。正式簽章及上架未執行。
+- Release 已開啟 R8 和資源縮減。未簽檔案不可直接安裝。為測試另製僅供本機驗收的副本，使用既有 SDK Debug 金鑰，副本 SHA-256 為 `b828d67d16af3a97b8075130e89a2a1f09bd25244244bb2cc8b3bbc17ffb8f8e`。原始 Release 檔案仍未簽章。副本與私鑰不隨包交付。
+- 三份 APK 均以 tools/check_apk.py 核對版本、SDK、清單、CRC、ZIP 及 64 位元 ELF 對齊、夾帶檔案、目錄雜湊及 Release 預覽隔離。使用 aapt、apkanalyzer、zipalign，已簽版本另驗 apksigner。只有應用程式自己的 DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION，無 Android 平台權限。對外元件僅 MainActivity，停用備份及明文傳輸。
+- [本版資料說明](edition-rc1.md) 及 [裝置驗收](test-report.md) 列出未完成條件。完整來源不含 data/raw 及 data/normalized。資料庫由本機已取得的原件重新產生，第二次比對 SQLite 和 manifest.json 位元均一致。
+
+## 2026-12-30（台灣）　1.0.0-preview.3　10002
+
+以 468a49f 工作樹編譯。套件 com.foodadditiveguide.app，minSdk 26，compileSdk 與 targetSdk 36，JDK 17、Gradle 8.13、Build Tools 35.0.0。未改動依賴鎖。工具安裝與重建見 [README](../README.md)。
+
+```bash
+source /workspace/android/activate
+./gradlew --offline --console=plain --max-workers=2 :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease --continue
+python3 tools/check_apk.py app/build/outputs/apk/debug/app-debug.apk
+python3 tools/check_apk.py --unsigned app/build/outputs/apk/release/app-release-unsigned.apk
+python3 tools/catalog/export_uses.py
+```
+
+Gradle exit 0，用時 2 分 52 秒。158 項任務，34 項執行、124 項無變更。兩個套件檢查均 exit 0。已核對 manifest、權限、目錄摘要、ZIP 與 64 位元 ELF 16 KB 對齊。無 INTERNET 或相機權限。外部網頁交由瀏覽器處理。SDK Android Debug 憑證 SHA-256 為 `91d2633d2bf31c702e7d7e247f515d1c0a1697d07ec6eb28deda8b1b6a4c3646`，apksigner v2 通過。
+
+|產物|bytes|SHA-256|
+|---|---:|---|
+|dist/uses/FoodAdditiveGuide-v1.0.0-preview.3-debug.apk|14,086,138|b318d44abc9a82d7d4745308ba9bb3ca2d09389b2891c13af93826edace96901|
+|app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk|1,183,304|2682c537521e2a06c5d2586b16c4328628aae234e45946e04e3613147a8adfa5|
+|app/build/outputs/apk/release/app-release-unsigned.apk|1,844,253|17d372b9b68d52baef34486db26db863502ccbcea6a126fcfc56152d44779612|
+|app/src/debug/assets/catalog/catalog.db|1,916,928|15d8fb83c3aff95052ab5cbd4647ac5391230f1bce8c3b597ea937b0231fcbfb|
+
+供安裝的是 Debug 預覽。測試 APK 僅供 instrumentation。R8 Release 未簽章，沿用 unavailable-1 空目錄，無待審用途，不可安裝或發布。正式資料閘 exit 2，詳見[驗收](test-report.md)。目前 GitHub 既有預發布未變動。工作版原始碼含 Gradle wrapper、Room schema、兩套目錄資產、資料工具及設計 Skill。資料重建另需[原始快照](../tools/catalog/README.md)，原件、開發環境、快取、私鑰不隨源碼包散布。自行重編若使用不同 Debug 憑證，不能直接覆蓋此包。
+
 ## 2026-12-28　v1.0.0-preview.2
 
 以 1b55eed 為基準，applicationId 為 com.foodadditiveguide.app，versionName 1.0.0-preview.2，versionCode 10001。支援 API 26 以上，compile 與 target SDK 36，JDK 17，Gradle 8.13，Build Tools 35.0.0。依賴鎖檔沿用。安裝檔在 GitHub 的 downloads-v1.0.0-preview.2 分支及本機 dist/github/v1.0.0-preview.2/。

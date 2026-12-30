@@ -6,18 +6,23 @@ import androidx.sqlite.db.SupportSQLiteQuery
 data class CategoryCount(@Embedded val category: Category, val total: Int)
 data class CardRow(
     val stableId: String, val nameZh: String, val nameEn: String?,
-    val categories: String?, val codes: String?, val total: Int
-)
+    val categories: String?, val codes: String?, val total: Int,
+    val guideJson: String? = null
+) {
+    @Ignore val notes = readNotes(guideJson)
+}
 data class Detail(
     val additive: Additive, val aliases: List<AdditiveAlias>, val codes: List<AdditiveIdentifier>,
     val categories: List<Category>, val uses: List<FoodUse>, val rules: List<RegulatoryRule>,
     val claims: List<EvidenceClaim>, val citations: List<EvidenceReference>,
-    val adi: List<AdiAssessment>, val tags: List<AttentionTag>, val refs: List<ContentReference>
+    val adi: List<AdiAssessment>, val tags: List<AttentionTag>, val refs: List<ContentReference>,
+    val notes: List<UseNote> = emptyList()
 )
 
 @Dao
 interface CatalogDao {
-    @Query("SELECT * FROM catalog_meta") suspend fun metadata(): List<CatalogMeta>
+    @Query("SELECT * FROM catalog_meta WHERE `key` NOT LIKE 'use:%' AND `key` NOT LIKE 'card:%'") suspend fun metadata(): List<CatalogMeta>
+    @Query("SELECT value FROM catalog_meta WHERE `key`='card:' || :id") suspend fun guide(id: String): String?
     @Query("SELECT * FROM source WHERE id=:id") suspend fun source(id: Long): Source?
     @Query("SELECT * FROM source ORDER BY id") suspend fun sources(): List<Source>
     @Query("SELECT * FROM additive a WHERE stable_id=:id AND $VISIBLE AND is_active=1")
@@ -52,7 +57,7 @@ interface CatalogDao {
         val item = additive(stableId) ?: return null
         val id = item.id
         return Detail(item, aliases(id), codes(id), groups(id), uses(id), rules(id), claims(id),
-            citations(id), assessments(id), tags(id), refs(id))
+            citations(id), assessments(id), tags(id), refs(id), readNotes(guide(stableId)))
     }
 }
 

@@ -26,7 +26,7 @@ class PanelsTest {
     @get:Rule val compose=createComposeRule()
     @Test fun errorRetry() {
         var retries=0
-        compose.setContent { GuideTheme(true) { DetailPage(DetailState(Phase.Error),emptyList(),null,rememberLawDate(),{ retries++ },{}) } }
+        compose.setContent { GuideTheme(true) { DetailPage(DetailState(Phase.Error),emptyList(),null,rememberLawDate(),{ retries++ }) {} } }
         compose.onNodeWithText("重試").performClick()
         assertEquals(1,retries)
     }

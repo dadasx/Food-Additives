@@ -1,0 +1,30 @@
+{
+  "amended_entries": 50,
+  "annex_rows": 804,
+  "assessments": {
+    "CAS": 5,
+    "E": 73,
+    "INS": 70,
+    "aliases": 43,
+    "contains_phosphorus": 21,
+    "contains_sodium": 20,
+    "evidence": 73,
+    "not_specified": 32,
+    "numeric": 30,
+    "unknown": 4,
+    "withdrawn": 6
+  },
+  "category_count": 18,
+  "food_use": {
+    "ca": 49,
+    "class": 320,
+    "process": 18,
+    "tw": 413,
+    "us": 4
+  },
+  "names": 730,
+  "opinions": 24,
+  "sources": 84,
+  "unassessed_names": 657,
+  "unresolved_original_dates": 804
+}

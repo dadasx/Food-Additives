@@ -73,6 +73,7 @@ object SearchSql {
           (SELECT group_concat(c.name_zh,' · ') FROM category c JOIN additive_category ac
             ON ac.category_id=c.id WHERE ac.additive_id=h.id) AS categories,
           (SELECT group_concat(i.scheme||' '||i.value,' · ') FROM additive_identifier i WHERE i.additive_id=h.id) AS codes,
+          (SELECT value FROM catalog_meta WHERE key='card:'||h.stable_id) AS guideJson,
           (SELECT count(*) FROM hits) AS total
           FROM hits h ORDER BY h.priority,h.primary_source_id,h.name_zh,h.id LIMIT ? OFFSET ?"""
         return SimpleSQLiteQuery(sql,args.toTypedArray())

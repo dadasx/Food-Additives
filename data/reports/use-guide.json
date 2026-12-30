@@ -1,0 +1,17 @@
+{
+  "debug_only": true,
+  "examples": {
+    "ca": 49,
+    "class": 320,
+    "process": 18,
+    "tw": 413,
+    "us": 4
+  },
+  "multiple_categories": 68,
+  "names": 730,
+  "notes": 804,
+  "odor_descriptions": 35,
+  "sha256": "5e09747a2391d49497de7e738cd49a0e1018c827ea2cac1c60f12301ac24cef5",
+  "sources": 15,
+  "status": "needs_review"
+}

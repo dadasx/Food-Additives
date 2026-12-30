@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource as str
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.foodadditiveguide.app.domain.*
 import java.time.LocalDate
 import java.time.ZoneId
@@ -42,7 +41,7 @@ private fun DateSelector(book: AmendmentBook, dates: LawDate) {
     Text(str(if (dates.custom) R.string.law_as_of else R.string.law_today, day),
         fontWeight = FontWeight.Bold)
     Text(str(R.string.applicable), style = MaterialTheme.typography.bodyMedium)
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GuideTokens.related)) {
         OutlinedButton({
             DatePickerDialog(context, { _, year, month, d ->
                 dates.set(LocalDate.of(year, month + 1, d))
@@ -69,7 +68,7 @@ fun AmendmentPage(book: AmendmentBook, dates: LawDate, open: (String) -> Unit) {
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GuideTokens.related)) {
                 FilterChip(!pendingOnly, { pendingOnly = false },
                     label = { Text(str(R.string.all_changes, book.entries.size)) })
                 FilterChip(pendingOnly, { pendingOnly = true },
@@ -79,7 +78,7 @@ fun AmendmentPage(book: AmendmentBook, dates: LawDate, open: (String) -> Unit) {
         if (results.isEmpty()) item { Text(str(R.string.no_pending)) }
         items(results, key = { it.key }) { entry ->
             Surface(onClick = { open(entry.stableId) }, shape = shape) {
-                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Column(Modifier.fillMaxWidth().padding(GuideTokens.inset), verticalArrangement = Arrangement.spacedBy(GuideTokens.tight)) {
                     Text(entry.key + "  " + entry.label, style = MaterialTheme.typography.titleMedium)
                     Text(entry.category + " · " + entry.reason, style = MaterialTheme.typography.bodyMedium)
                     val status = when {
@@ -144,7 +143,7 @@ private fun ProvisionCard(part: Provision) {
         else -> colors.surfaceVariant
     }
     Surface(shape = shape, color = background) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().padding(GuideTokens.gap), verticalArrangement = Arrangement.spacedBy(GuideTokens.related)) {
             Text(label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Text(part.text)
         }

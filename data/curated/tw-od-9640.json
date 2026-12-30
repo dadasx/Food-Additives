@@ -1,0 +1,78 @@
+{
+  "status": "needs_review",
+  "origin": "user_upload",
+  "file": "食品添加物使用範圍及限量暨規格標準資料集.pdf",
+  "sha256": "5b1323b33f76e0d79ca48857630bb552445f89884b41c02e46245af844b2656b",
+  "pages": 4,
+  "received_at": 1798475463665,
+  "transcription": "依提供的列印頁面人工讀取，後續連線比對結果見 verification。頁首為 about:blank，平臺編號依專案與對話記錄。",
+  "dataset_page": "https://data.gov.tw/dataset/9640",
+  "title": "食品添加物使用範圍及限量暨規格標準資料集",
+  "authority": "衛生福利部食品藥物管理署",
+  "tfda_info_id": 61,
+  "related_url": "https://data.fda.gov.tw/frontsite/data/DataAction.do?method=doDetail&infoId=61",
+  "api_documentation": "https://data.fda.gov.tw/opendata/exportDataList.do?method=openDataApi&InfoId=61",
+  "license": {
+    "name": "政府資料開放授權條款-第1版",
+    "url": "https://data.gov.tw/license",
+    "locator": "第 3 頁「授權方式」，條款網址取自另附條款附件"
+  },
+  "listed_on": "2016-01-01",
+  "metadata_updated_at": "2025-11-25 10:07",
+  "update_frequency": "不定期更新",
+  "fee": "免費",
+  "document_version": null,
+  "data_as_of": null,
+  "fields": [
+    "類別",
+    "中文品名",
+    "英文品名",
+    "使用食品範圍及限量",
+    "使用限制",
+    "規格",
+    "類別說明"
+  ],
+  "resources": [
+    {
+      "format": "CSV",
+      "page": 1,
+      "encoding": "UTF-8",
+      "displayed_count": 0,
+      "quality_checked_at": "2026-12-01 09:06:26",
+      "url": "https://data.fda.gov.tw/opendata/exportDataList.do?method=ExportData&InfoId=61&logType=2"
+    },
+    {
+      "format": "JSON",
+      "page": 2,
+      "encoding": "UTF-8",
+      "displayed_count": 0,
+      "quality_checked_at": "2026-12-01 09:06:26",
+      "url": "https://data.fda.gov.tw/opendata/exportDataList.do?method=ExportData&InfoId=61&logType=5"
+    },
+    {
+      "format": "XML",
+      "page": 2,
+      "encoding": "UTF-8",
+      "displayed_count": 0,
+      "quality_checked_at": "2026-12-01 09:06:27",
+      "url": "https://data.fda.gov.tw/opendata/exportDataList.do?method=ExportData&InfoId=61&logType=1"
+    }
+  ],
+  "local_csv": {
+    "file": "61_2.csv",
+    "sha256": "b40c8354f2c6263a063d1d0262f609f43665c4d8ddbc32c390a3560bc7487249",
+    "rows": 804,
+    "header_matches": true,
+    "downloaded_at": null,
+    "version_match": "byte_identical_to_verification"
+  },
+  "verification": {
+    "url": "https://data.fda.gov.tw/opendata/exportDataList.do?method=ExportData&InfoId=61&logType=2",
+    "downloaded_at": 1798574170321,
+    "http_status": 200,
+    "sha256": "b40c8354f2c6263a063d1d0262f609f43665c4d8ddbc32c390a3560bc7487249",
+    "dataset_page_sha256": "fdde9d94825803454a54cc89d4d92d1ee2303247aaf55b5af60a10b433c5fbb1",
+    "matched_upload": "61_2.csv",
+    "records": 804
+  }
+}

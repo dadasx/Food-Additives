@@ -16,7 +16,8 @@ internal fun checkUploadIndex(): Unit = runBlocking {
     try {
         val repo = CatalogRepository(room.catalog())
         val meta = repo.getCatalogMetadata()
-        assertEquals("upload_names", meta["preview"])
+        assertNull(meta["preview"])
+        assertEquals("document-1",meta["edition"])
         assertEquals("804", meta["input_rows"])
         assertEquals("784", meta["matched_rows"])
         assertEquals("407", meta["spec_rows"])
@@ -47,6 +48,8 @@ internal fun checkUploadIndex(): Unit = runBlocking {
         assertEquals(804,cats.sumOf { it.total })
         suspend fun search(term: String, page: Int=0) = repo.search(term,Filters(),page)
         val first = search("")
+        assertTrue(meta.keys.none { it.startsWith("use:") || it.startsWith("card:") })
+        assertTrue(first.rows.all { it.notes.isNotEmpty() })
         assertEquals(730,first.total)
         assertEquals(40,first.rows.size)
         assertEquals(10,search("",18).rows.size)
@@ -57,15 +60,22 @@ internal fun checkUploadIndex(): Unit = runBlocking {
         val hit = search("蔗糖酯").rows.single()
         assertEquals("脂肪酸蔗糖酯",hit.nameZh)
         val detail = repo.getDetail(hit.stableId)!!
-        assertEquals(Review.needs_review,detail.additive.reviewStatus)
-        assertTrue(detail.claims.isEmpty() && detail.adi.isEmpty() && detail.rules.isEmpty() && detail.codes.isEmpty())
+        assertEquals(hit.notes, detail.notes)
+        assertTrue(hit.notes.single().example.contains("乾湯粉"))
+        val pectin = search("果膠").rows.single { it.nameZh=="果膠" }
+        val emulsifier = cats.single { it.category.nameZh.contains("乳化劑") }.category
+        assertEquals(2,pectin.notes.size)
+        assertTrue(pectin.notes.preferred(emulsifier.id)!!.effect.contains("油水分離"))
+        assertTrue(pectin.notes.preferred(null)!!.effect.contains("凝膠"))
+        assertEquals(Review.reviewed,detail.additive.reviewStatus)
+        assertTrue(detail.claims.isEmpty() && detail.adi.isEmpty() && detail.rules.single().sourceRecordKey=="16-002" && detail.codes.any { it.scheme==Scheme.TW })
         assertTrue(detail.refs.any { it.locator.contains("CSV 第 452 筆") })
         assertTrue(detail.refs.any { it.locator.contains("第 131 頁") })
         assertTrue(detail.refs.any { it.fieldKey=="spec_section" && "§ 16002" in it.locator })
         suspend fun notes(term: String): List<String> {
             val id = search(term).rows.single { it.nameZh==term }.stableId
             val item = repo.getDetail(id)!!
-            assertTrue(item.rules.isEmpty())
+            assertTrue(item.rules.isNotEmpty() && item.rules.all { it.status==Legal.unknown })
             return item.refs.filter { it.fieldKey=="tw_notice" }.map { it.locator }
         }
         val wax = notes("棕櫚蠟")
@@ -77,9 +87,23 @@ internal fun checkUploadIndex(): Unit = runBlocking {
         val pdf = detail.refs.single { it.fieldKey=="spec_pdf" }.locator
         assertTrue(officialLink(pdf) && pdf.endsWith(".pdf"))
         assertEquals(32, repo.search("",Filters(cats.single { it.category.nameZh.contains("乳化劑") }.category.id),0).total)
-        for (s in listOf("E250","INS 471","黃原膠","% _","🍏")) assertEquals(0,search(s).total)
+        val nitrite = search("E250").rows.single()
+        assertEquals("亞硝酸鈉",nitrite.nameZh)
+        for (term in listOf("INS 250","Ｅ２５０","7632-00-0","E 250")) assertEquals(nitrite,search(term).rows.single())
+        val evaluated = repo.getDetail(nitrite.stableId)!!
+        assertEquals("0.07",evaluated.adi.single().highDecimal?.toPlainString())
+        assertTrue(evaluated.adi.single().chemicalBasis!!.contains("亞硝酸根"))
+        assertEquals(evaluated.claims.single().id, evaluated.citations.single().claimId)
+        assertEquals("脂肪酸甘油酯",search("INS 471").rows.single().nameZh)
+        assertEquals("玉米糖膠",search("黃原膠").rows.single().nameZh)
+        assertEquals(2,search("E954").total)
+        assertEquals(hit,search("TW 16-002").rows.single())
+        assertTrue(search("沙拉醬").rows.any { it.nameZh=="果膠" })
+        assertEquals(20,repo.search("",Filters(tag="contains_sodium"),0).total)
+        assertEquals(21,repo.search("",Filters(tag="contains_phosphorus"),0).total)
+        for (s in listOf("INS 9999","E465","% _","🍏")) assertEquals(0,search(s).total)
         val db=room.openHelper.writableDatabase
-        db.execSQL("UPDATE additive SET summary_zh='TEST' WHERE id=1")
+        db.execSQL("UPDATE additive SET review_status='needs_review'")
         assertThrows(IllegalStateException::class.java) { Seed.validate(db) }
     } finally {
         room.close()

@@ -1,12 +1,36 @@
 {
+  "adi": {
+    "not_specified": 32,
+    "numeric": 30,
+    "unknown": 4,
+    "withdrawn": 6
+  },
+  "amendment_dates": {
+    "2025-05-07": 13,
+    "2027-07-01": 37
+  },
   "common_target": 50,
-  "common_uses_with_evidence": 0,
-  "conditions": 0,
-  "distinct_entries": 0,
+  "conditions": 804,
+  "content_version": "tw-49a943674e3c",
+  "distinct_entries": 730,
+  "document_checked": 804,
   "excluded": 0,
-  "merged_rows": 0,
+  "identifiers": {
+    "CAS": 5,
+    "E": 73,
+    "INS": 70,
+    "TW": 804
+  },
+  "independent_signoff": false,
+  "merged_rows": 74,
   "original_rows": 804,
-  "pending": 804,
-  "reviewed": 0,
-  "rule_status": {}
+  "rule_scope": "附表一原始文字，不以整列判定個別食品",
+  "rule_status": {
+    "unknown": 804
+  },
+  "source_count": 84,
+  "source_cutoff": "2026-12-30",
+  "split_dates": 2,
+  "unassessed": 657,
+  "uses_with_dated_assessments": 73
 }

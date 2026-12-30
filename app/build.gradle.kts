@@ -12,8 +12,8 @@ android {
         applicationId = "com.foodadditiveguide.app"
         minSdk = 26
         targetSdk = 36
-        versionName = "1.0.0-preview.2"
-        versionCode = 10001
+        versionName = "1.0.0-rc.1"
+        versionCode = 10003
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }

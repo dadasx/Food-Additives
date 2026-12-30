@@ -94,6 +94,9 @@ def rebuild(db):
         aliases='\n'.join(items('SELECT alias FROM additive_alias WHERE additive_id=? ORDER BY id',key))
         ids='\n'.join(items("SELECT scheme||value FROM additive_identifier WHERE additive_id=? ORDER BY id",key))
         body='\n'.join([norm(summary),norm(function)]+items('SELECT name_zh FROM category JOIN additive_category ON category.id=category_id WHERE additive_id=? ORDER BY category_id',key))
+        examples=items("SELECT explanation_zh||' '||food_example_zh FROM food_use WHERE additive_id=? ORDER BY id",key)
+        if examples:
+            body+='\n'+'\n'.join(examples)
         terms=' '.join(sorted(set(tokens('\n'.join([names,aliases,ids,body])))))
         db.execute('INSERT INTO search_document VALUES (?,?,?,?,?,?)',(key,names,aliases,ids,body,terms))
         db.execute('INSERT INTO additive_fts(rowid,index_terms) VALUES (?,?)',(key,terms))
@@ -320,13 +323,19 @@ def build(args):
         require(not list(path.parent.glob('catalog.db-*')),'Leftover sidecars')
         digest_db=sha(path.read_bytes())
         meta.update(sha256=digest_db,blockers=blocked,sources=sources)
-        dump(QA/'sources.json',dict(registry=load('registry'),snapshots=sources,
+        # Keep exploratory imports separate from the active document edition.
+        active=OUT/'manifest.json'
+        report_dir=QA
+        if active.exists() and json.loads(active.read_text()).get('edition') and blocked:
+            report_dir=QA/'staging'
+            require(not args.unavailable,'An empty seed cannot replace the installed document edition')
+        dump(report_dir/'sources.json',dict(registry=load('registry'),snapshots=sources,
             pending_file=dict(name=args.file.name, sha256=digest) if args.file and not counts['reviewed'] else None))
-        dump(QA/'coverage.json',dict(original_rows=len(rows) if args.file else None,
+        dump(report_dir/'coverage.json',dict(original_rows=len(rows) if args.file else None,
              reviewed=counts['reviewed'],pending=counts['needs_review'],excluded=counts['rejected'],
              distinct_entries=n,merged_rows=counts['reviewed']-n,rule_status=states,conditions=sum(states.values()),
              common_uses_with_evidence=facts,common_target=50))
-        dump(QA/'validation.json',dict(status='BLOCKED' if blocked else 'REVIEW_REQUIRED',
+        dump(report_dir/'validation.json',dict(status='BLOCKED' if blocked else 'REVIEW_REQUIRED',
              asset_written=not blocked or args.unavailable,integrity_check='ok',foreign_key_errors=0,fts_rows=n,sidecars=[],**meta))
         if blocked and not args.unavailable:
             print('BLOCKED: retaining previous main asset', blocked)

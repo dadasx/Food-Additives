@@ -1,5 +1,9 @@
 # Android 開發環境
 
+## 1.0.0-rc.1 補充
+
+沿用 Android 36 編譯平台與 35.0.0 建置工具。測試環境 Android Emulator 37.3.10，軟體加速，API 26 default x86。另由 Android SDK 官方清冊取得 Android 17 API 37 default x86_64 revision 6，已核對 [Google 清冊](https://dl.google.com/android/repository/sys-img/android/sys-img2-3.xml) 的檔案大小及摘要。映像僅用於驗收。建庫環境使用 lxml 6.1.1、pdfplumber 0.11.9 及 pdftotext 25.03.0。適用裝置範圍及測試限制詳見 test-report.md。
+
 2026-12-28 在 Debian 13 x86_64、4 CPU 配額、32 GiB 記憶體、約 60 GiB 可用空間上建立。原機只有 Java 21 JRE。雲端另裝 Temurin JDK 17.0.21.1+2，編譯、測試、Gradle 一律 JDK 17。使用者已確認 SDK 授權。專案目錄 /workspace/Food-Additives，先執行 `source /workspace/android/activate`。其他環境設定 JAVA_HOME、ANDROID_HOME 及 PATH 後使用版庫 wrapper。
 
 |項目|選擇與核對|

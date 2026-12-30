@@ -53,7 +53,7 @@ class UploadTest(unittest.TestCase):
         self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='annex_name'").fetchone()[0],784)
         self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='annex_candidate'").fetchone()[0],20)
         self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='spec_section'").fetchone()[0],407)
-        self.assertEqual(db.execute("SELECT count(*) FROM source WHERE status='needs_review'").fetchone()[0],41)
+        self.assertEqual(db.execute("SELECT count(*) FROM source WHERE status='needs_review'").fetchone()[0],56)
         self.assertEqual(db.execute("SELECT count(*) FROM content_reference WHERE field_key='annex_name' "
                                     "AND source_id IN (116,117,118)").fetchone()[0],53)
         self.assertNotEqual(sha((OUT/'catalog.db').read_bytes()),sha((DEST/'catalog.db').read_bytes()))

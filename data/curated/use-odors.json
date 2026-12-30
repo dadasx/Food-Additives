@@ -1,0 +1,282 @@
+{
+  "10-001": {
+    "cid": 8857,
+    "title": "Ethyl Acetate",
+    "aroma": "鳳梨般的果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8857/JSON?heading=Odor",
+    "sha256": "8c7ca0d1eccbd3701d0930348a9aeeae84c6cd0543516cc4cd07f180356d74ea",
+    "retrieved_at": 1798574640889
+  },
+  "10-002": {
+    "cid": 31272,
+    "title": "Butyl Acetate",
+    "aroma": "甜果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/31272/JSON?heading=Odor",
+    "sha256": "edff4a0192ca8855984cb181969b79771678a93ee2d7b0f61d5d614c50d23990",
+    "retrieved_at": 1798574642596
+  },
+  "10-003": {
+    "cid": 8785,
+    "title": "Benzyl acetate",
+    "aroma": "茉莉般的花香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8785/JSON?heading=Odor",
+    "sha256": "d8b0237767c570f7eb7f9a80f633805ed0f0e9272d46aa5ca8af791635b99560",
+    "retrieved_at": 1798574644403
+  },
+  "10-007": {
+    "cid": 1549026,
+    "title": "Geranyl Acetate",
+    "aroma": "玫瑰般的花香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1549026/JSON?heading=Odor",
+    "sha256": "1cff8d6a7b4b03a55dec2d98495b8c28c0ddccc2f3cca0d6fb79f18234f492b3",
+    "retrieved_at": 1798574649122
+  },
+  "10-009": {
+    "cid": 8294,
+    "title": "Linalyl Acetate",
+    "aroma": "佛手柑般的花果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8294/JSON?heading=Odor",
+    "sha256": "28206bbd4ec4a3fd5740050b289ed1fe42f604df901fa2cc83c9a3981b530f2f",
+    "retrieved_at": 1798574651944
+  },
+  "10-010": {
+    "cid": 31276,
+    "title": "Isoamyl Acetate",
+    "aroma": "香蕉或梨子的果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/31276/JSON?heading=Odor",
+    "sha256": "23437e1526f965d319d22a4c5a6a1fe2c10bd0a00791bc597f325cd8a4b06f1b",
+    "retrieved_at": 1798574653341
+  },
+  "10-013": {
+    "cid": 8467,
+    "title": "Ethylvanillin",
+    "aroma": "香草甜香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8467/JSON?heading=Odor",
+    "sha256": "706cb0a94f067e66e9e7ca95b72f28cd496b93e2a9a902ca00134610f2046ddf",
+    "retrieved_at": 1798574657668
+  },
+  "10-014": {
+    "cid": 8868,
+    "title": "Ethyl Acetoacetate",
+    "aroma": "帶青草氣息的果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8868/JSON?heading=Odor",
+    "sha256": "f3091dc98cb83d24a1ca559708d2afe7438b6b47f24db14a2c256486e20f8056",
+    "retrieved_at": 1798574659180
+  },
+  "10-015": {
+    "cid": 3314,
+    "title": "Eugenol",
+    "aroma": "丁香般的辛香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/3314/JSON?heading=Odor",
+    "sha256": "c469cfe0baf1e38426ee5e7d9beb1a9c1ceda396e2fb6b9bd1a5f3fa78c799ae",
+    "retrieved_at": 1798574660530
+  },
+  "10-017": {
+    "cid": 7762,
+    "title": "Ethyl butyrate",
+    "aroma": "鳳梨般的果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/7762/JSON?heading=Odor",
+    "sha256": "26efcc5c509e9ae799578d5ed6498232b3abd5dab5135daa508913a71d0dc1ea",
+    "retrieved_at": 1798574663234
+  },
+  "10-029": {
+    "cid": 4133,
+    "title": "Methyl Salicylate",
+    "aroma": "冬綠油的清香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/4133/JSON?heading=Odor",
+    "sha256": "91b10e5a922b20c9b3499f4ae1d4afb7a5cb01446569514e48308a02dcde7300",
+    "retrieved_at": 1798574677547
+  },
+  "10-030": {
+    "cid": 7749,
+    "title": "Ethyl Propionate",
+    "aroma": "鳳梨般的果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/7749/JSON?heading=Odor",
+    "sha256": "ce730bd1f6cc0eae2459ab969d3aa53720b6bf71f04df068aab69f9c46e41bf1",
+    "retrieved_at": 1798574678874
+  },
+  "10-034": {
+    "cid": 6826,
+    "title": "Methyl N-methylanthranilate",
+    "aroma": "柑橘果皮香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6826/JSON?heading=Odor",
+    "sha256": "61bac6ea4c41f90b903dfb3d91904afa3b19d3b48fa0327d60fadb5b2fd7cf1f",
+    "retrieved_at": 1798574683149
+  },
+  "10-035": {
+    "cid": 8438,
+    "title": "Piperonal",
+    "aroma": "甜花香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8438/JSON?heading=Odor",
+    "sha256": "a3a0c57c5469fe4cf4ea00cbfd2705a3bd99825c5153cb2c291f650810387477",
+    "retrieved_at": 1798574684573
+  },
+  "10-037": {
+    "cid": 454,
+    "title": "Octanal",
+    "aroma": "柑橘般的果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/454/JSON?heading=Odor",
+    "sha256": "0253e3a77e1396bd19a1919193b1b6357688bacd09c05826bd563010892070dd",
+    "retrieved_at": 1798574687428
+  },
+  "10-039": {
+    "cid": 6549,
+    "title": "Linalool",
+    "aroma": "薰衣草般的花香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/6549/JSON?heading=Odor",
+    "sha256": "13878c85fcc8f293c8124e37ac7e82937175b66622925bc138e38a43cbaa2190",
+    "retrieved_at": 1798574690283
+  },
+  "10-040": {
+    "cid": 244,
+    "title": "Benzyl Alcohol",
+    "aroma": "淡淡的芳香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/244/JSON?heading=Odor",
+    "sha256": "ff6c49c70fd0c8f664d449c5633f4e111aac2d51f0d53bb0a4c62ed993caf4fe",
+    "retrieved_at": 1798574691699
+  },
+  "10-041": {
+    "cid": 240,
+    "title": "Benzaldehyde",
+    "aroma": "苦杏仁般的香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/240/JSON?heading=Odor",
+    "sha256": "4c6a422f7f07169c2ae862ebc67ab41c8918220ec04655b978815b57d8fb874b",
+    "retrieved_at": 1798574693244
+  },
+  "10-042": {
+    "cid": 7410,
+    "title": "Acetophenone",
+    "aroma": "杏仁般的甜香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/7410/JSON?heading=Odor",
+    "sha256": "e3e2f349417f7c3be037ae67b774639937308f4bfc1577a01bec76fa726b9762",
+    "retrieved_at": 1798574694836
+  },
+  "10-046": {
+    "cid": 8842,
+    "title": "Citronellol",
+    "aroma": "玫瑰花香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8842/JSON?heading=Odor",
+    "sha256": "7bd53d6f9215943a985e6ae947375fd1217a576d340759885d514f7f9154d3b5",
+    "retrieved_at": 1798574699866
+  },
+  "10-047": {
+    "cid": 7794,
+    "title": "Citronellal",
+    "aroma": "檸檬和香茅的清香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/7794/JSON?heading=Odor",
+    "sha256": "899776e9f198bede019dcde218608e3bb242fdffbef1521ee38e67e0a08fff14",
+    "retrieved_at": 1798574701232
+  },
+  "10-048": {
+    "cid": 637566,
+    "title": "Geraniol",
+    "aroma": "玫瑰般的甜花香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/637566/JSON?heading=Odor",
+    "sha256": "d27f1ee8624c70861800e98e7a3701d1efc6024d5c377d55b3aa3f1257fc51e4",
+    "retrieved_at": 1798574702992
+  },
+  "10-049": {
+    "cid": 1183,
+    "title": "Vanillin",
+    "aroma": "香草甜香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1183/JSON?heading=Odor",
+    "sha256": "63453c4e4f5c0a40da6757afd3cd0f6ad43c99e442cfba25f961b496c24a3be8",
+    "retrieved_at": 1798574704981
+  },
+  "10-050": {
+    "cid": 637511,
+    "title": "Cinnamaldehyde",
+    "aroma": "肉桂般的辛香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/637511/JSON?heading=Odor",
+    "sha256": "fe9c68ad032498c703833090cc6f840ab3322db54c0a6f0585567b014d3f6d2d",
+    "retrieved_at": 1798574706560
+  },
+  "10-051": {
+    "cid": 5315892,
+    "title": "Cinnamyl Alcohol",
+    "aroma": "風信子般的花香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/5315892/JSON?heading=Odor",
+    "sha256": "127ad4cf7fe486de5d7ecbff002c25af88980a5c97b7ee82e0008ecc4bb4ebd2",
+    "retrieved_at": 1798574708283
+  },
+  "10-055": {
+    "cid": 8175,
+    "title": "Decanal",
+    "aroma": "橙皮般的香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8175/JSON?heading=Odor",
+    "sha256": "dfa0ca4908e05057c33a2a8bfe2215173ae78423519bf06fdbc46742017e9010",
+    "retrieved_at": 1798574714599
+  },
+  "10-056": {
+    "cid": 8174,
+    "title": "1-Decanol",
+    "aroma": "橙花般的花香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8174/JSON?heading=Odor",
+    "sha256": "f3ae80ed758d4704fbb40f5898ea4c37aca2d3ef96efe5cf1955ae7115f0ed7a",
+    "retrieved_at": 1798574716084
+  },
+  "10-057": {
+    "cid": 2758,
+    "title": "1,8-Cineole",
+    "aroma": "樟腦般的清香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/2758/JSON?heading=Odor",
+    "sha256": "66636fccd86c1c3a3475d07d576688de773f3b5fdf0c367899695b81ceb68c64",
+    "retrieved_at": 1798574717428
+  },
+  "10-058": {
+    "cid": 853433,
+    "title": "Isoeugenol",
+    "aroma": "丁香般的辛香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/853433/JSON?heading=Odor",
+    "sha256": "b5bd7bf5a3b396a29ed616c0e1b08a6dca3a2c69b30910e359c94cf15007b85b",
+    "retrieved_at": 1798574718904
+  },
+  "10-061": {
+    "cid": 5971,
+    "title": "Allyl Isothiocyanate",
+    "aroma": "芥末般的辛香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/5971/JSON?heading=Odor",
+    "sha256": "5d499748c2c7fc9ad5116e6a464a0d05c1a318f11289f7c345bd6db24e8c3f41",
+    "retrieved_at": 1798574723267
+  },
+  "10-062": {
+    "cid": 8369,
+    "title": "Maltol",
+    "aroma": "焦糖般的甜香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8369/JSON?heading=Odor",
+    "sha256": "ef40e693bfb035cced12b4694bba5620cb01236f8b894eafa3a87729bc6dbfd8",
+    "retrieved_at": 1798574724745
+  },
+  "10-064": {
+    "cid": 8635,
+    "title": "Methyl Anthranilate",
+    "aroma": "葡萄般的果香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/8635/JSON?heading=Odor",
+    "sha256": "ef0bead96f5bde39c1d8f6c673d29304c749904eaa6d51d14788cdd589f6e8df",
+    "retrieved_at": 1798574727661
+  },
+  "10-070": {
+    "cid": 1254,
+    "title": "Menthol",
+    "aroma": "薄荷的清香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/1254/JSON?heading=Odor",
+    "sha256": "7d41ae19384f2e753e5a397988d686c8892f1bad073f34146ab4595f23026e4d",
+    "retrieved_at": 1798574732581
+  },
+  "10-071": {
+    "cid": 16666,
+    "title": "(-)-Menthol",
+    "aroma": "薄荷的清香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/16666/JSON?heading=Odor",
+    "sha256": "66d91b5419eb5efa2f6eb8a63278d69b7ad989e20052b0a86031cf9cb4780b75",
+    "retrieved_at": 1798574733989
+  },
+  "10-073": {
+    "cid": 638011,
+    "title": "Citral",
+    "aroma": "檸檬般的清香",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/638011/JSON?heading=Odor",
+    "sha256": "dc9d602d9973c259473fdbd0851ee84656c3231211cc25c594d8f99dcd421de0",
+    "retrieved_at": 1798574735381
+  }
+}

@@ -1,8 +1,18 @@
 # 食品添加物指南 · Food Additive Guide
 
-離線搜尋中英文品名、按分類瀏覽，並依產品日期查閱台灣食品添加物修正條文。適用 Android 8.0 以上。
+離線查詢每種添加物的作用與使用例子、按分類瀏覽，並依產品日期查閱台灣食品添加物修正條文。適用 Android 8.0 以上。
 
-**[下載 preview.2 APK](https://raw.githubusercontent.com/dadasx/Food-Additives/downloads-v1.0.0-preview.2/FoodAdditiveGuide-v1.0.0-preview.2-debug.apk)**　·　[版本說明與校驗檔](https://github.com/dadasx/Food-Additives/releases/tag/v1.0.0-preview.2)　·　[測試報告](docs/test-report.md)
+**候選版 1.0.0-rc.1（10003）** 已收錄 804 筆用途、台灣附表一原文和 73 組名稱的 EFSA 評估摘錄。試搜「黃原膠」「沙拉醬」「Ｅ２５０」「INS 471」或「TW 16-002」。搜尋卡會顯示作用及食品或加工例子，詳情可查各項來源和限制。
+
+[資料版本、授權與待驗收項目](docs/edition-rc1.md) · [用途與評估](data/reports/assessments.csv) · [分期施行](data/reports/amendment-dates.csv) · [附表差異](data/reports/annex-review.csv)
+
+<p>
+  <img src="docs/screenshots/rc/phone.png" width="23%" alt="手機上的玉米糖膠作用與例子">
+  <img src="docs/screenshots/rc/detail.png" width="23%" alt="用途來源和台灣法規分開閱讀">
+  <img src="docs/screenshots/rc/wide.png" width="51%" alt="寬視窗清單和詳情並列">
+</p>
+
+**[下載先前公開版 preview.2 APK](https://raw.githubusercontent.com/dadasx/Food-Additives/downloads-v1.0.0-preview.2/FoodAdditiveGuide-v1.0.0-preview.2-debug.apk)**　·　[版本說明與校驗檔](https://github.com/dadasx/Food-Additives/releases/tag/v1.0.0-preview.2)　·　[測試報告](docs/test-report.md)
 
 1.0.0-preview.2（10001）以 SDK Debug 憑證簽署。可覆蓋相同憑證的上一版，正式資料審核尚未完成。
 
@@ -23,8 +33,9 @@
 ## 資料涵蓋與限制
 
 - 從 804 筆資料整理出 730 組中英文名稱和 18 個分類。可以試搜「蔗糖酯」、「磷酸」或「Xanthan Gum」。名稱組數不代表獨立物質數。
-- 已比對附表一 804 筆，中英文品名相符 784 筆，候選 20 筆。可查附表二 407 筆規格出處。在「設定」展開第 4 條分期施行日期，或搜尋「棕櫚蠟」查看特定水果例外。後續修法、個案適用、健康證據、ADI、別名和國際編碼仍待查證。請勿據此判斷食品是否准用、安全或適合個人攝取。
-- 原始 CSV、PDF 及 ODT 不隨版發布。Debug 顯示待審的名稱、分類、來源及修正條文。規格連結依 CSV 欄位整理，尚未確認連線狀態與版本。詳見[附件核對報告](docs/upload-report.md)。
+- 804 筆附表一中，784 筆品名相符、20 筆有對照說明，407 筆可定位附表二。435 個規格連結只供查證。條文有多重食品限制，沒有完整首度施行歷史的規定保留原文與未知狀態。
+- 24 份 EFSA 意見按文件日期摘錄。其餘 657 組沒有該批評估，缺值不視為零。群組 ADI 不能按每種鹽類重複計算。未完成獨立專業複核，不能據以判定特定產品的合法性或個人風險。
+- Debug 及 R8 讀取相同正式結構的候選目錄。先前的 preview.3 快照僅供回歸和對照，未封裝進 App。歷史報告仍保留各版當時的驗收結果。
 - App 無帳號、廣告或相機權限，未宣告 INTERNET 權限。搜尋內容留在裝置上。只有主動開啟外部連結才會透過瀏覽器連線。
 
 ## 重建
@@ -43,6 +54,8 @@ source /workspace/android/activate
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest
 python3 -m unittest discover -s tools/catalog -v
 python3 tools/check_apk.py app/build/outputs/apk/debug/app-debug.apk
+python3 tools/catalog/export_uses.py
+python3 tools/catalog/export_review.py
 adb devices
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -W -n com.foodadditiveguide.app/.MainActivity

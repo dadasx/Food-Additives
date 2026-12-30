@@ -25,7 +25,7 @@ run('zipalign','-c','-P','16','4')
 root=ET.fromstring(run('apkanalyzer','manifest','print'))
 a='{http://schemas.android.com/apk/res/android}'
 require(root.get('package')=='com.foodadditiveguide.app','package')
-require(root.get(a+'versionCode')=='10001' and root.get(a+'versionName')=='1.0.0-preview.2','version')
+require(root.get(a+'versionCode')=='10003' and root.get(a+'versionName')=='1.0.0-rc.1','version')
 sdk=root.find('uses-sdk')
 require(sdk.get(a+'minSdkVersion')=='26' and sdk.get(a+'targetSdkVersion')=='36','SDK')
 perms={x.get(a+'name') for x in root if x.tag.startswith('uses-permission')}

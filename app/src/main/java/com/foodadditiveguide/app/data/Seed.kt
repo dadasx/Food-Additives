@@ -75,6 +75,10 @@ object Seed {
         val preview = db.scalar("SELECT EXISTS(SELECT 1 FROM catalog_meta WHERE key='preview' AND value='upload_names')") == "1"
         if (preview) {
             check(BuildConfig.DEBUG)
+            check(db.scalar("""SELECT NOT EXISTS(SELECT 1 FROM additive a WHERE NOT EXISTS
+                (SELECT 1 FROM catalog_meta m WHERE m.key='use:'||a.stable_id AND length(m.value)>2))
+                AND (SELECT count(*) FROM content_reference WHERE field_key='guide')=
+                    (SELECT count(*) FROM additive_category)""") == "1")
             for (table in listOf("regulatory_rule", "food_use", "attention_tag", "evidence_claim",
                 "adi_assessment", "additive_alias", "additive_identifier", "additive_relationship")) {
                 check(db.scalar("SELECT count(*) FROM $table") == "0")
@@ -83,6 +87,20 @@ object Seed {
                 OR kind!='unknown' OR summary_zh IS NOT NULL OR function_explanation_zh IS NOT NULL)
                 AND NOT EXISTS(SELECT 1 FROM source WHERE status!='needs_review')""") == "1")
         } else {
+            check(db.scalar("SELECT COUNT(*) FROM catalog_meta WHERE key LIKE 'use:%'") == "0")
+            if (db.scalar("SELECT EXISTS(SELECT 1 FROM catalog_meta WHERE key='edition')") == "1") {
+                check(db.scalar("""SELECT
+                    NOT EXISTS(SELECT 1 FROM source WHERE status!='reviewed' OR license_note IS NULL)
+                    AND NOT EXISTS(SELECT 1 FROM additive a WHERE NOT EXISTS(
+                        SELECT 1 FROM catalog_meta m WHERE m.key='card:'||a.stable_id AND length(m.value)>2))
+                    AND (SELECT count(*) FROM food_use)=(SELECT count(*) FROM additive_category)
+                    AND NOT EXISTS(SELECT 1 FROM food_use u LEFT JOIN regulatory_rule r
+                        ON u.id=r.id AND u.additive_id=r.additive_id
+                        WHERE r.id IS NULL OR length(trim(r.raw_text))=0 OR u.locator IS NULL)
+                    AND NOT EXISTS(SELECT 1 FROM adi_assessment WHERE status='numeric'
+                        AND (high_decimal IS NULL OR unit IS NULL OR chemical_basis IS NULL OR assessment_date IS NULL))
+                    """) == "1")
+            }
             check(db.scalar("SELECT NOT EXISTS(SELECT 1 FROM additive WHERE review_status!='reviewed')") == "1")
         }
         check(db.scalar("""SELECT
@@ -99,25 +117,25 @@ object Seed {
         check(stage.version == 1 && stage.isDatabaseIntegrityOk)
         check(DatabaseUtils.stringForQuery(stage,
             "SELECT value FROM catalog_meta WHERE key='content_version'", null) == expected)
-        db.beginTransaction()
+        // Copy in SQLite. Thousands of per-row ContentValues allocations slow down upgrades,
+        // especially on older devices. Only the verified APK snapshot is attached.
+        db.execSQL("ATTACH DATABASE ? AS incoming", arrayOf(stage.path))
         try {
-            db.execSQL("DELETE FROM additive_fts")
-            tables.asReversed().forEach { db.execSQL("DELETE FROM $it") }
-            for (table in tables) {
-                stage.rawQuery("SELECT * FROM $table ORDER BY rowid", null).use { cursor ->
-                    val values = android.content.ContentValues()
-                    while (cursor.moveToNext()) {
-                        values.clear()
-                        DatabaseUtils.cursorRowToContentValues(cursor, values)
-                        db.insert(table, SQLiteDatabase.CONFLICT_ABORT, values)
-                    }
+            db.beginTransaction()
+            try {
+                db.execSQL("DELETE FROM main.additive_fts")
+                tables.asReversed().forEach { db.execSQL("DELETE FROM main.$it") }
+                for (table in tables) {
+                    db.execSQL("INSERT INTO main.$table SELECT * FROM incoming.$table ORDER BY rowid")
                 }
+                db.execSQL("INSERT INTO main.additive_fts(rowid,index_terms) SELECT additive_id,index_terms FROM main.search_document")
+                validate(db)
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
             }
-            db.execSQL("INSERT INTO additive_fts(rowid,index_terms) SELECT additive_id,index_terms FROM search_document")
-            validate(db)
-            db.setTransactionSuccessful()
         } finally {
-            db.endTransaction()
+            db.execSQL("DETACH DATABASE incoming")
         }
     }
 }

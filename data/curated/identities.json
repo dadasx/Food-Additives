@@ -1,0 +1,732 @@
+[
+  {
+    "e": "200",
+    "e_title": "SORBIC ACID",
+    "ins": "200",
+    "ins_page": 15,
+    "name": "己二烯酸",
+    "paper": "5625",
+    "position": 1,
+    "record": "bda2a2fbbff65531998cdceb86cd37add820b1b77df21dfe67a2ee340af5fba1-1"
+  },
+  {
+    "e": "202",
+    "e_title": "POTASSIUM SORBATE",
+    "ins": "202",
+    "ins_page": 15,
+    "name": "己二烯酸鉀",
+    "paper": "5625",
+    "position": 2,
+    "record": "eeaa49797a39aee20aad31bd4bba5d99d9b5d30a635088f9952e608a68efbc9c-1"
+  },
+  {
+    "e": "221",
+    "e_title": "SODIUM SULPHITE",
+    "ins": "221",
+    "ins_page": 15,
+    "name": "亞硫酸鈉",
+    "paper": "7594",
+    "position": 136,
+    "record": "0880791ee9ed1635d34ff563a9335fee3c7f590f90032f342a0beb4f3615a147-1"
+  },
+  {
+    "e": "221",
+    "e_title": "SODIUM SULPHITE",
+    "ins": "221",
+    "ins_page": 15,
+    "name": "亞硫酸鈉（無水）",
+    "paper": "7594",
+    "position": 137,
+    "record": "b6e22125a452c971ecffac9f7501325fe9fcd97e525d33ea5466020227e77388-1"
+  },
+  {
+    "e": "222",
+    "e_title": "SODIUM BISULPHITE",
+    "ins": "222",
+    "ins_page": 15,
+    "name": "亞硫酸氫鈉",
+    "paper": "7594",
+    "position": 138,
+    "record": "c60f6dc62b20631d9b1201746dfc0af8a8401f82dd2131f2021a05b7e4aff03c-1"
+  },
+  {
+    "e": "224",
+    "e_title": "POTASSIUM METABISULPHITE",
+    "ins": "224",
+    "ins_page": 15,
+    "name": "偏亞硫酸氫鉀",
+    "paper": "7594",
+    "position": 541,
+    "record": "59e5ce0913bc2c6ef8ad02422567ec4c1149ee719eef8e451e030e9c30993d71-1"
+  },
+  {
+    "e": "228",
+    "e_title": "POTASSIUM BISULPHITE",
+    "ins": null,
+    "ins_page": null,
+    "name": "亞硫酸氫鉀",
+    "paper": "7594",
+    "position": 542,
+    "record": "375c4d9e879230007f9cfab99955fce632e24c7353d1c3c423ad77712cef5420-1"
+  },
+  {
+    "e": "223",
+    "e_title": "SODIUM METABISULPHITE",
+    "ins": "223",
+    "ins_page": 15,
+    "name": "偏亞硫酸氫鈉",
+    "paper": "7594",
+    "position": 543,
+    "record": "c463f1f8ebe4de87201e21876d4fc0afdfaa96984eba6802733632d4f85c4a81-1"
+  },
+  {
+    "e": "249",
+    "e_title": "POTASSIUM NITRITE",
+    "ins": "249",
+    "ins_page": 15,
+    "name": "亞硝酸鉀",
+    "paper": "4786",
+    "position": 139,
+    "record": "ede965cbfece087b0ab235c4121887c6d3f138ffbe38a61652081994d0a89e48-1"
+  },
+  {
+    "e": "250",
+    "e_title": "SODIUM NITRITE",
+    "ins": "250",
+    "ins_page": 15,
+    "name": "亞硝酸鈉",
+    "paper": "4786",
+    "position": 140,
+    "record": "5cd821776d686af5b78e4a70a5142b9c33dfb3bfa186f68adae68d1ff015c5b5-1"
+  },
+  {
+    "e": "252",
+    "e_title": "POTASSIUM NITRATE",
+    "ins": "252",
+    "ins_page": 16,
+    "name": "硝酸鉀",
+    "paper": "4787",
+    "position": 141,
+    "record": "b8d093c9861f73925f366378935b4c91bea03279832509df75ff738085419211-1"
+  },
+  {
+    "e": "251",
+    "e_title": "SODIUM NITRATE",
+    "ins": "251",
+    "ins_page": 16,
+    "name": "硝酸鈉",
+    "paper": "4787",
+    "position": 142,
+    "record": "86a213309c5dbbfd3643f912f5a51174cc83e4bb71babecd30447ac8c7202837-1"
+  },
+  {
+    "e": "509",
+    "e_title": "CALCIUM CHLORIDE",
+    "ins": "509",
+    "ins_page": 22,
+    "name": "氯化鈣",
+    "paper": "5751",
+    "position": 46,
+    "record": "eb511a9f2d313bd98353652adddf67ac68600cc1431a3c70419fed71796ad3fb-1"
+  },
+  {
+    "e": "516",
+    "e_title": "CALCIUM SULPHATE",
+    "ins": "516",
+    "ins_page": 22,
+    "name": "硫酸鈣",
+    "paper": "5868",
+    "position": 48,
+    "record": "d1da4ac7d646d3070e531c2e1082cd62dd74422c445b55b9efded233ee0a3468-1"
+  },
+  {
+    "e": "341(i)",
+    "e_title": "MONOCALCIUM PHOSPHATE",
+    "ins": "341(i)",
+    "ins_page": 18,
+    "name": "磷酸二氫鈣",
+    "paper": "5674",
+    "position": 51,
+    "record": "f6baa6b2cbd79f97db0b74894a33b8ecb05b65c88c41ad6cc394c41bf738f33b-1"
+  },
+  {
+    "e": "341(ii)",
+    "e_title": "DICALCIUM PHOSPHATE",
+    "ins": "341(ii)",
+    "ins_page": 18,
+    "name": "磷酸氫鈣",
+    "paper": "5674",
+    "position": 52,
+    "record": "a56d3cdffaa71809e83cbefd1bf64531e72745646e4b9c4899333c2fd5a28789-1"
+  },
+  {
+    "e": "341(ii)",
+    "e_title": "DICALCIUM PHOSPHATE",
+    "ins": "341(ii)",
+    "ins_page": 18,
+    "name": "磷酸氫鈣（無水）",
+    "paper": "5674",
+    "position": 53,
+    "record": "f181ef393da2e4bef61676db02a8c5774261264095949ebef77a0a0e06b98de6-1"
+  },
+  {
+    "e": "341(iii)",
+    "e_title": "TRICALCIUM PHOSPHATE",
+    "ins": "341(iii)",
+    "ins_page": 18,
+    "name": "磷酸鈣",
+    "paper": "5674",
+    "position": 54,
+    "record": "5e404c408241ef8f5f76d858cd4b350f8db3d7b0458c5c88b8ef92f297a7523c-1"
+  },
+  {
+    "e": "340(i)",
+    "e_title": "MONOPOTASSIUM PHOSPHATE",
+    "ins": "340(i)",
+    "ins_page": 17,
+    "name": "磷酸二氫鉀",
+    "paper": "5674",
+    "position": 57,
+    "record": "9300f1d752588875deb670318e6cbc8b4df36433fdfa28f219f298b31828cad8-1"
+  },
+  {
+    "e": "340(ii)",
+    "e_title": "DIPOTASSIUM PHOSPHATE",
+    "ins": "340(ii)",
+    "ins_page": 17,
+    "name": "磷酸氫二鉀",
+    "paper": "5674",
+    "position": 58,
+    "record": "271871fa2943e2da8496abf82ee806dc18c62362adcf562316ef567afc7d5d44-1"
+  },
+  {
+    "e": "340(iii)",
+    "e_title": "TRIPOTASSIUM PHOSPHATE",
+    "ins": "340(iii)",
+    "ins_page": 17,
+    "name": "磷酸鉀",
+    "paper": "5674",
+    "position": 59,
+    "record": "8f03fe3af216eb6b9ff05b97d940fcd545eb4ce82cda8defdd74bd7f0b4049d4-1"
+  },
+  {
+    "e": "339(i)",
+    "e_title": "MONOSODIUM PHOSPHATE",
+    "ins": "339(i)",
+    "ins_page": 17,
+    "name": "磷酸二氫鈉",
+    "paper": "5674",
+    "position": 60,
+    "record": "bc51af50b8b118a54097c66177a1b659cce648cdcea7fff10501ae6957621d75-1"
+  },
+  {
+    "e": "339(ii)",
+    "e_title": "DISODIUM PHOSPHATE",
+    "ins": "339(ii)",
+    "ins_page": 17,
+    "name": "磷酸氫二鈉",
+    "paper": "5674",
+    "position": 61,
+    "record": "54301e6c2ce5c0023998b5ddae11061a6ce469e1b5ed3524d38ea83686b50512-1"
+  },
+  {
+    "e": "339(ii)",
+    "e_title": "DISODIUM PHOSPHATE",
+    "ins": "339(ii)",
+    "ins_page": 17,
+    "name": "磷酸氫二鈉（無水）",
+    "paper": "5674",
+    "position": 62,
+    "record": "cc7208c46834b6566b2a56277793eb810aabc5f526a9a00b68fd8dc2001ada8c-1"
+  },
+  {
+    "e": "339(iii)",
+    "e_title": "TRISODIUM PHOSPHATE",
+    "ins": "339(iii)",
+    "ins_page": 17,
+    "name": "磷酸鈉",
+    "paper": "5674",
+    "position": 63,
+    "record": "b30f14dd07974070f4233e72a0fdce2d63906315db5186da86fd4f332df6a422-1"
+  },
+  {
+    "e": "517",
+    "e_title": "AMMONIUM SULPHATE",
+    "ins": "517",
+    "ins_page": 22,
+    "name": "硫酸銨",
+    "paper": "5868",
+    "position": 159,
+    "record": "d30c94f4f06d1eedc2a6656bff86a26c545e3bb98166a43f5aa53ff534ad1946-1"
+  },
+  {
+    "e": "514(i)",
+    "e_title": "SODIUM SULPHATE",
+    "ins": null,
+    "ins_page": null,
+    "name": "硫酸鈉",
+    "paper": "5868",
+    "position": 160,
+    "record": "d04b42ae25ca1f7a482b8298f7a571ff2049114e4180b26d10340928e503dfce-1"
+  },
+  {
+    "e": "511",
+    "e_title": "MAGNESIUM CHLORIDE",
+    "ins": "511",
+    "ins_page": 22,
+    "name": "氯化鎂",
+    "paper": "5751",
+    "position": 163,
+    "record": "8ae8503b428346892b805b0e6b038cf9dcd52b71a4e5245266a739daf46b332a-1"
+  },
+  {
+    "e": "422",
+    "e_title": "GLYCEROL",
+    "ins": "422",
+    "ins_page": 19,
+    "name": "甘油",
+    "paper": "4720",
+    "position": 167,
+    "record": "3157223fb627f99eabd627861637b9070981db618c81e7c7ee16bd1e36b1ef56-1"
+  },
+  {
+    "e": "463",
+    "e_title": "HYDROXYPROPYL CELLULOSE",
+    "ins": "463",
+    "ins_page": 20,
+    "name": "羥丙基纖維素",
+    "paper": "5047",
+    "position": 81,
+    "record": "493e3aad4bc4e0ed110910f57f1c74413eea277edafd45d5993433971e4d1032-1"
+  },
+  {
+    "e": "464",
+    "e_title": "HYDROXYPROPYL METHYL CELLULOSE",
+    "ins": "464",
+    "ins_page": 20,
+    "name": "羥丙基甲基纖維素",
+    "paper": "5047",
+    "position": 82,
+    "record": "3f1a8daf7586a083b604cb7e2566eba67348c920ed8407ce92d90701d50c0898-1"
+  },
+  {
+    "e": "450(i)",
+    "e_title": "DISODIUM DIPHOSPHATE",
+    "ins": "450(i)",
+    "ins_page": 19,
+    "name": "酸性焦磷酸鈉",
+    "paper": "5674",
+    "position": 180,
+    "record": "12c6abf259868774d29a20bda1ca343504478eed9ad14f320b1cfd8bade354cc-1"
+  },
+  {
+    "e": "450(v)",
+    "e_title": "TETRAPOTASSIUM DIPHOSPHATE",
+    "ins": "450(v)",
+    "ins_page": 20,
+    "name": "焦磷酸鉀",
+    "paper": "5674",
+    "position": 182,
+    "record": "7cd73b6663c4f867ea3eb97816256f092b05e78941574df135f768cf3e475933-1"
+  },
+  {
+    "e": "450(iii)",
+    "e_title": "TETRASODIUM DIPHOSPHATE",
+    "ins": "450(iii)",
+    "ins_page": 20,
+    "name": "焦磷酸鈉",
+    "paper": "5674",
+    "position": 183,
+    "record": "14be5fe2da21c7c32a8f631f52dd4d423fd2951e0771d609a2cfdd0bd2682777-1"
+  },
+  {
+    "e": "450(iii)",
+    "e_title": "TETRASODIUM DIPHOSPHATE",
+    "ins": "450(iii)",
+    "ins_page": 20,
+    "name": "焦磷酸鈉（無水）",
+    "paper": "5674",
+    "position": 184,
+    "record": "5c596a7d7c48aff93ccc425216376adf334023ea6d304fecd0f0186114eb15a6-1"
+  },
+  {
+    "e": "468",
+    "e_title": "CROSS-LINKED SODIUM CARBOXYMETHYLCELLULOSE, CROSS-LINKED CELLULOSE GUM",
+    "ins": "468",
+    "ins_page": 21,
+    "name": "交聯羧甲基纖維素鈉",
+    "paper": "5047",
+    "position": 505,
+    "record": "639820c3aa1c20b93cbbb05d791144f86bb06a5ca8e33766949a315d50491b47-1"
+  },
+  {
+    "e": "1201",
+    "e_title": "POLYVINYLPYRROLIDONE",
+    "ins": "1201",
+    "ins_page": 24,
+    "name": "聚乙烯吡咯烷酮",
+    "paper": "6215",
+    "position": 507,
+    "record": "df94259dff9694a4a9e9249d92dee1b55161716fbb38da1608c90dbfc8b7e870-1"
+  },
+  {
+    "e": "968",
+    "e_title": "ERYTHRITOL",
+    "ins": "968",
+    "ins_page": 24,
+    "name": "赤藻糖醇",
+    "paper": "8430",
+    "position": 485,
+    "record": "7fb426a6bac1a76de21ee2122bd212cf0184326caebe116554adecb75fee5d76-1"
+  },
+  {
+    "e": "620",
+    "e_title": "GLUTAMIC ACID",
+    "ins": "620",
+    "ins_page": 23,
+    "name": "L-麩酸",
+    "paper": "4910",
+    "position": 706,
+    "record": "c1a655fccbdff7069e7ff1c9c4567f452486b203be5528ea3387e44ab36d62a5-1"
+  },
+  {
+    "e": "621",
+    "e_title": "MONOSODIUM GLUTAMATE",
+    "ins": "621",
+    "ins_page": 23,
+    "name": "L-麩酸鈉",
+    "paper": "4910",
+    "position": 707,
+    "record": "564666147ec2fc28639844ba4f0e5b24394d8b8982a7ef22b5ac31468e5abcf4-1"
+  },
+  {
+    "e": "338",
+    "e_title": "PHOSPHORIC ACID",
+    "ins": "338",
+    "ins_page": 17,
+    "name": "磷酸",
+    "paper": "5674",
+    "position": 417,
+    "record": "4d3d1b70f320839ca624fef8687a565a202e4477fd498332fb92b96b156275fc-1"
+  },
+  {
+    "e": "508",
+    "e_title": "POTASSIUM CHLORIDE",
+    "ins": "508",
+    "ins_page": 22,
+    "name": "氯化鉀",
+    "paper": "5751",
+    "position": 418,
+    "record": "e72fef348f5f5aa011b87f48be605b90e539abb0188f99f1e5b42535c6533829-1"
+  },
+  {
+    "e": "954",
+    "e_title": "SACCHARIN AND ITS Na. K AND Ca SALTS",
+    "ins": "954",
+    "ins_page": 24,
+    "name": "糖精",
+    "paper": "9044",
+    "position": 769,
+    "record": "df89ca1e8a0de95dda80eb191c5d41669ec026cac7e67366d4eb81d2ac3f895b-1"
+  },
+  {
+    "e": "954",
+    "e_title": "SACCHARIN AND ITS Na. K AND Ca SALTS",
+    "ins": "954",
+    "ins_page": 24,
+    "name": "糖精鈉鹽",
+    "paper": "9044",
+    "position": 770,
+    "record": "a2b5abe1029e527f0a63fa0d8e780cfe1c2bb8acd83526c9047a8ccc81047596-1"
+  },
+  {
+    "e": "950",
+    "e_title": "ACESULFAME K",
+    "ins": "950",
+    "ins_page": 24,
+    "name": "醋磺內酯鉀",
+    "paper": "9317",
+    "position": 488,
+    "record": "1799511ebfe23e1561393c347b0d2a2b4f69c2df8f3415854292c8f3abcb3591-1"
+  },
+  {
+    "e": "955",
+    "e_title": "SUCRALOSE",
+    "ins": "955",
+    "ins_page": 24,
+    "name": "蔗糖素",
+    "paper": "9854",
+    "position": 498,
+    "record": "6c824f70c2bdd7caccc8aa1a7c07187ebc942825172e8830121c7d11168283c0-1"
+  },
+  {
+    "e": "961",
+    "e_title": "NEOTAME",
+    "ins": null,
+    "ins_page": null,
+    "name": "紐甜",
+    "paper": "9480",
+    "position": 781,
+    "record": "c0cda83277041e970967b3bdfd088e5347c144101e77efc0264415378577d252-1"
+  },
+  {
+    "e": "401",
+    "e_title": "SODIUM ALGINATE",
+    "ins": "401",
+    "ins_page": 19,
+    "name": "海藻酸鈉",
+    "paper": "5049",
+    "position": 422,
+    "record": "dda5147b64fce3b3f9c7dfc0e0c1b91a3505e56eb91defb745581d6e43de96da-1"
+  },
+  {
+    "e": "405",
+    "e_title": "PROPANE-1,2-DIOL ALGINATE",
+    "ins": "405",
+    "ins_page": 19,
+    "name": "海藻酸丙二醇",
+    "paper": "5371",
+    "position": 423,
+    "record": "4b2d40ed3ec78676694373c8fb82d9794a3a3ab77cbe24653cb0f834897d862b-1"
+  },
+  {
+    "e": "466",
+    "e_title": "SODIUM CARBOXY METHYL CELLULOSE, CARBOXY METHYL CELLULOSE, CELLULOSE GUM",
+    "ins": "466",
+    "ins_page": 20,
+    "name": "羧甲基纖維素鈉",
+    "paper": "5047",
+    "position": 427,
+    "record": "25cc89a9502b584ce90f88740707be4f55f8c6bd58cc6e341a433871522c3e35-1"
+  },
+  {
+    "e": "461",
+    "e_title": "METHYL CELLULOSE",
+    "ins": "461",
+    "ins_page": 20,
+    "name": "甲基纖維素",
+    "paper": "5047",
+    "position": 429,
+    "record": "45312346770902cfaea88512479304aed17073576b21a3b50288340f219e738d-1"
+  },
+  {
+    "e": "407",
+    "e_title": "CARRAGEENAN",
+    "ins": "407",
+    "ins_page": 19,
+    "name": "鹿角菜膠",
+    "paper": "5238",
+    "position": 8,
+    "record": "ecc540be5f5714982a8b55dcf07b4508f4919bed1ff93cb3360f272fd9e439ea-1"
+  },
+  {
+    "e": "415",
+    "e_title": "XANTHAN GUM",
+    "ins": "415",
+    "ins_page": 19,
+    "name": "玉米糖膠",
+    "paper": "4909",
+    "position": 9,
+    "record": "fd21eb66dbd9f8e60a8fd70ca8887954153bdcbb920c068b2e199b5b209651cf-1"
+  },
+  {
+    "e": "400",
+    "e_title": "ALGINIC ACID",
+    "ins": "400",
+    "ins_page": 18,
+    "name": "海藻酸",
+    "paper": "5049",
+    "position": 10,
+    "record": "dd1c5adb04a2b0ec5579a28249fa23454b5c2f08e38c5595431008124bf6f992-1"
+  },
+  {
+    "e": "402",
+    "e_title": "POTASSIUM ALGINATE",
+    "ins": "402",
+    "ins_page": 19,
+    "name": "海藻酸鉀",
+    "paper": "5049",
+    "position": 11,
+    "record": "b3c8a26dc23021f6fdd9dc5537106fc6677cabefb348dca0a6793aa2528b1713-1"
+  },
+  {
+    "e": "404",
+    "e_title": "CALCIUM ALGINATE",
+    "ins": "404",
+    "ins_page": 19,
+    "name": "海藻酸鈣",
+    "paper": "5049",
+    "position": 12,
+    "record": "e315f76709a2df688bb4d9bd041d76caf6fc89fe7e61861eb68cfa0e711a84b9-1"
+  },
+  {
+    "e": "403",
+    "e_title": "AMMONIUM ALGINATE",
+    "ins": "403",
+    "ins_page": 19,
+    "name": "海藻酸銨",
+    "paper": "5049",
+    "position": 13,
+    "record": "eb0f616d03726e9e82832a6608b8e0a451d2ce88a63a6ea60936ac34a36e6e16-1"
+  },
+  {
+    "e": "418",
+    "e_title": "GELLAN GUM",
+    "ins": "418",
+    "ins_page": 19,
+    "name": "結蘭膠",
+    "paper": "5296",
+    "position": 18,
+    "record": "ba1bdbba725dd97414c2b5b95662793dbec3097ce7182228f22ad8e1b4453de2-1"
+  },
+  {
+    "e": "1442",
+    "e_title": "HYDROXYPROPYL DISTARCH PHOSPHATE",
+    "ins": "1442",
+    "ins_page": 25,
+    "name": "羥丙基磷酸二澱粉",
+    "paper": "4911",
+    "position": 20,
+    "record": "c954084b36a210fa5978e1064380a53f250e9ddfd1ca4bf05d1796e4b2fc695c-1"
+  },
+  {
+    "e": "1404",
+    "e_title": "OXIDISED STARCH",
+    "ins": "1404",
+    "ins_page": 24,
+    "name": "氧化澱粉",
+    "paper": "4911",
+    "position": 23,
+    "record": "7882b5128a32efcadb80b346c18c07b700eea0b1ca83f86bdfd2f1c56a14aade-1"
+  },
+  {
+    "e": "1420",
+    "e_title": "ACETYLATED STARCH",
+    "ins": "1420",
+    "ins_page": 25,
+    "name": "醋酸澱粉",
+    "paper": "4911",
+    "position": 24,
+    "record": "b59b61e5e71cae712c27f7d55bd6df0c3aafc4aeb064b0d92d482dabb7596708-1"
+  },
+  {
+    "e": "1422",
+    "e_title": "ACETYLATED DISTARCH ADIPATE",
+    "ins": "1422",
+    "ins_page": 25,
+    "name": "乙醯化己二酸二澱粉",
+    "paper": "4911",
+    "position": 25,
+    "record": "3fd241ad5959db605aa3aeb61d41599ca57015de396005d2422445781c38f87d-1"
+  },
+  {
+    "e": "1410",
+    "e_title": "MONOSTARCH PHOSPHATE",
+    "ins": "1410",
+    "ins_page": 24,
+    "name": "磷酸澱粉",
+    "paper": "4911",
+    "position": 26,
+    "record": "b6f1fc808f78c914f7815555604f3aed517090ed41dfb4e5db30fd83fd95db16-1"
+  },
+  {
+    "e": "1450",
+    "e_title": "STARCH SODIUM OCTENYL SUCCINATE",
+    "ins": "1450",
+    "ins_page": 25,
+    "name": "辛烯基丁二酸鈉澱粉",
+    "paper": "4911",
+    "position": 27,
+    "record": "54ca1a31d61207919d9680ebe544df75c542aebc570243cc6a7586ddddb1870e-1"
+  },
+  {
+    "e": "1412",
+    "e_title": "DISTARCH PHOSPHATE",
+    "ins": "1412",
+    "ins_page": 25,
+    "name": "磷酸二澱粉",
+    "paper": "4911",
+    "position": 28,
+    "record": "94c00e9500c56986b4043bfff3f2cd084a9df0cf5391301faf23538a9f7b1e85-1"
+  },
+  {
+    "e": "1413",
+    "e_title": "PHOSPHATED DISTARCH PHOSPHATE",
+    "ins": "1413",
+    "ins_page": 25,
+    "name": "磷酸化磷酸二澱粉",
+    "paper": "4911",
+    "position": 29,
+    "record": "94003d9198e6ac0312dcc6b6de1b25e8f3560eec6818ee7052d7ed34ac6f0ffa-1"
+  },
+  {
+    "e": "1414",
+    "e_title": "ACETYLATED DISTARCH PHOSPHATE",
+    "ins": "1414",
+    "ins_page": 25,
+    "name": "乙醯化磷酸二澱粉",
+    "paper": "4911",
+    "position": 431,
+    "record": "fbe48447f03db95cca30700465874913581cb98a588e3a75206023faeaf268f4-1"
+  },
+  {
+    "e": "1440",
+    "e_title": "HYDROXYPROPYL STARCH",
+    "ins": "1440",
+    "ins_page": 25,
+    "name": "羥丙基澱粉",
+    "paper": "4911",
+    "position": 432,
+    "record": "c9d016130cd729afd2c0aea7256a65c74cb5d011aa0a262564814107951a569d-1"
+  },
+  {
+    "e": "1452",
+    "e_title": "STARCH ALUMINIUM OCTENYL SUCCINATE",
+    "ins": "1452",
+    "ins_page": 25,
+    "name": "辛烯基丁二酸鋁澱粉",
+    "paper": "4911",
+    "position": 433,
+    "record": "6de40c2b2f4d4fbb11472ac86c8292b530d99ebbf3b521a2a8759f0233464fdd-1"
+  },
+  {
+    "e": "462",
+    "e_title": "ETHYL CELLULOSE",
+    "ins": "462",
+    "ins_page": 20,
+    "name": "乙基纖維素",
+    "paper": "5047",
+    "position": 436,
+    "record": "baa9844f431505df68f8e150efb825ad02eefac887d5512d918f028dbdc4eec2-1"
+  },
+  {
+    "e": "412",
+    "e_title": "GUAR GUM",
+    "ins": "412",
+    "ins_page": 19,
+    "name": "關華豆膠",
+    "paper": "4669",
+    "position": 787,
+    "record": "2755f9108a369f8a377636a8cc0756eeecae1dc56581d18b2ad893955bf0ee29-1"
+  },
+  {
+    "e": "471",
+    "e_title": "MONO- AND DIGLYCERIDES OF FATTY ACIDS",
+    "ins": "471",
+    "ins_page": 21,
+    "name": "脂肪酸甘油酯",
+    "paper": "5045",
+    "position": 451,
+    "record": "254d906f1f258d89684c9843b2938f8436b3b9221837a3bc7307b935ce30319f-1"
+  },
+  {
+    "e": "1202",
+    "e_title": "POLYVINYLPOLYPYRROLIDONE",
+    "ins": "1202",
+    "ins_page": 24,
+    "name": "聚乙烯聚吡咯烷酮",
+    "paper": "6215",
+    "position": 752,
+    "record": "c99992e011723b838833df6effae167a44f1fbd03ff4af9df60383403c6dddea-1"
+  }
+]

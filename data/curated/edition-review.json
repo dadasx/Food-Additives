@@ -1,0 +1,16 @@
+{
+  "files": {
+    "data/curated/edition-sources.json": "9fb0c77eda3b34f19b7e2eee8baf2f111fe072e2cde95c61f68d3524d6560fb7",
+    "data/curated/efsa-readings.psv": "5d741e2684c0f781e58ee348c33b890298c2413549da2e140dd24e3c2a073c97",
+    "data/curated/identities.json": "acb48fc0eda396f9ef9d022e553285f7f65ce5f63988c2b785dcd7ca4a2fa5e7",
+    "data/curated/preview3/catalog.db": "15d8fb83c3aff95052ab5cbd4647ac5391230f1bce8c3b597ea937b0231fcbfb",
+    "data/curated/tw-notice.json": "24a52071696d1f1fa7b6c6c3753c729359681732a4148e9bf9463120e632f4f8",
+    "data/curated/use-guide.psv": "3d19e00e91cf1a0517f0c770179c6ae61ebcbf487971c1688ae19eea9c4860c1",
+    "data/curated/use-odors.json": "5afa8eff69fdf6a9f16c3112a3c4ffbc842917e567ba1b762edd00dd267fbffa",
+    "data/curated/use-sources.json": "a9bc60a107d30d32efa6b46a2e42259e92e1e703d6838f93441c2963f70ca82c",
+    "data/normalized/law-stage.json": "f1b5c93194ce00c702e734eec03cbd9b99bb7f499afba785d05f5e96dacce0db",
+    "data/reports/preview-reconciliation.json": "30f41d2fab8240e9e66df5ede7e44b505878326ad5348e7ae1288dad814ec75a"
+  },
+  "reviewed_at": 1798577651844,
+  "reviewer": "Codex 依原始文件逐項對照用途、法規差異與評估摘錄。無外部專業簽核。"
+}

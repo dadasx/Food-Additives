@@ -1,5 +1,41 @@
 # V1.0 開發進度
 
+## 2026-12-30（台灣）　1.0.0-rc.1　P01–P06
+
+基準 468a49f 未提交工作樹。狀態 PARTIAL，正式發行 BLOCKED。此次補齊 V1.0 既有資料、檢索及驗收，沒有發行至 GitHub 或商店。
+
+| 階段 | 變更與查核 | 結果 |
+|---|---|---|
+| P01 | 版本 10003，保留 SDK 26–36、Gradle Wrapper 和鎖版工具。兩個變體編譯、單元及 lint | 建置 PASS |
+| P02 | Room 1、Seed、CatalogDao，保持 730 個 ID。分離 preview.3 範例與候選種子，交易更新、回滾、關聯完整性 | 核心 PASS |
+| P03 | data/curated、tools/catalog、app/src/main/assets/catalog、data/reports。804 用途與條文，73 組有日期評估，文件對照、授權、分期及資料缺口詳見 [版本清冊](edition-rc1.md) | 32 項測試 PASS，逐條適用及獨立複核 BLOCKED |
+| P04 | SearchSql、FTS4、IndexChecks、CatalogPerformanceTest。加入食品例子、含鈉及含磷、E/INS/TW/CAS、兩個糖精候選 | 已收錄項目 PASS，其餘對照不可推論 |
+| P05 | Guide、Information、資源及 guide-ui 截圖流程。意見書、別名、法規原文、分類篩選、鍵盤及分欄 | 模擬器及主機測試見 [紀錄](test-report.md)，實機無障礙 NOT RUN |
+| P06 | 兩個 APK、打包清單、裝置、來源、版本、封裝與真實 R8 測試 | PARTIAL，缺獨立複核、實機效能、正式 package id、通路及擁有者簽章 |
+
+執行 Gradle exit 0，Debug 31、Release 25，lint 各零錯誤。資料 QA 及 APK 檢查 exit 0，edition.py --gate exit 2。版本 tw-49a943674e3c。檔案、指令、簽章與 SHA-256 見 [建置報告](build-report.md)，裝置及其他待驗收項目見 [驗收矩陣](acceptance.md)。下一步限 V1.0 正式發行前剩餘項目。
+
+## 2026-12-30（台灣）　1.0.0-preview.3　食品作用與響應式介面
+
+以 468a49f 工作樹為基礎。P01 沿用既有工具鏈，版本提高至 10002。P02 保留 Room schema 1 及穩定 ID，預覽用途按品項保存並連回來源。更新時核對內建檔，整批替換目錄前後皆做一致性驗證。
+
+|階段|進度與驗證|
+|---|---|
+|P03|[食藥署 CSV](tw-od-license.md) 重新下載成功，與使用者檔案一致。[804 筆用途](uses.md)均有作用、食品或製程及定位。320 筆只有同類例子。正式來源、法規與健康證據審核仍受阻。|
+|P04|tw-index-35a6585f，18 類、730 組名稱。依搜尋分頁讀取作用，篩選選中類別優先，詳情呈現其他分類。保留分期法規。|
+|P05|[設計規範](../DESIGN.md)、[guide-ui](../.agents/skills/guide-ui/SKILL.md)、GuideTokens 與 Material 3 共用介面落地。窄窗單欄、寬窗清單與詳情，實際渲染並修正鍵盤、換行、選取色和對比。|
+|P06|[建置](build-report.md)及[驗收](test-report.md)已留存。交付可安裝 Debug 預覽、原始碼、CSV、設計工具與報告。正式 V1.0 仍為 BLOCKED，未新增 GitHub 發布。|
+
+下一步核對 20 筆名稱候選、121 筆範圍或限制差異與法規沿革，逐項審核用途和補充來源、補個別食品例子及常見 50 項證據、ADI、別名和國際編碼。正式設備驗收仍待執行。
+
+## 2026-12-29（台灣）　P03　食藥署資料集頁面
+
+468a49f 工作樹。第 01、02 項補件均收到。四頁 PDF 第 3 頁明列衛生福利部食品藥物管理署及政府資料開放授權條款第 1 版。已記錄 [InfoId 61 下載資源與來源](../data/curated/tw-od-9640.json)，更新[顯名草稿](tw-od-license.md)及補件清單。原 61_2.csv 七欄吻合，共 804 筆。仍需補下載日期及來源批次，或比對一份有日期的 CSV。上架、詮釋資料更新及品質檢測時間均不作為內容版次。第 03、04 項為法規全文及沿革。正式資料仍待審，未更動 App 或發布 APK。驗證見[測試紀錄](test-report.md)。
+
+## 2026-12-28　P03　台灣開放資料授權補件
+
+468a49f 工作樹。已收政府資料開放授權條款第 1 版及附件，整理[授權核對與顯名草稿](tw-od-license.md)。原 CSV 同批 804 筆。下一步核對資料集 9640 的提供機關、釋出名稱、年份、版本、授權及資源網址。正式資料審核維持 BLOCKED，驗證見 [測試紀錄](test-report.md)。本次僅更新文件與下載清單，未變更 APK。
+
 ## 2026-12-28　v1.0.0-preview.2　條文比對與分期施行
 
 依序沿用 P01 工具鏈、P02 Room schema 1，新增條文快照驗證。正式發布仍為 BLOCKED。原始碼、安裝包和報告對應 GitHub 預發布標籤 v1.0.0-preview.2。

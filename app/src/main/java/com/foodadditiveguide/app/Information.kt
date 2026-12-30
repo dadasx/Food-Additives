@@ -15,7 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource as str
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import com.foodadditiveguide.app.data.*
 import com.foodadditiveguide.app.domain.RegulationEffectiveDateResolver
 import com.foodadditiveguide.app.domain.AmendmentBook
@@ -28,7 +30,8 @@ private const val LAW = "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040
 private val domains = setOf("data.gov.tw","api.data.gov.tw","data.fda.gov.tw","www.fda.gov.tw",
     "consumer.fda.gov.tw","law.moj.gov.tw","service.mohw.gov.tw","www.mohw.gov.tw","www.fao.org",
     "codex.fao.org","apps.who.int","www.who.int","food.ec.europa.eu","eur-lex.europa.eu",
-    "www.efsa.europa.eu","www.fda.gov","www.ecfr.gov")
+    "www.efsa.europa.eu","www.fda.gov","www.ecfr.gov","www.govinfo.gov","www.canada.ca",
+    "www.cfs.gov.hk","pubchem.ncbi.nlm.nih.gov","pmc.ncbi.nlm.nih.gov")
 fun officialLink(url:String): Boolean = runCatching {
     val uri=java.net.URI(url)
     url==ISSUE || (uri.scheme=="https" && uri.host in domains && uri.userInfo==null && uri.port in setOf(-1,443))
@@ -56,7 +59,7 @@ private fun ExternalFile(label:String,url:String) {
 @Composable
 fun PreviewNote() {
     Surface(shape=shape,color=MaterialTheme.colorScheme.primaryContainer) {
-        Text(str(R.string.preview_note),Modifier.fillMaxWidth().padding(12.dp),
+        Text(str(R.string.preview_note),Modifier.fillMaxWidth().padding(GuideTokens.gap),
             style=MaterialTheme.typography.bodyMedium)
     }
 }
@@ -92,7 +95,7 @@ fun Settings(state:GuideState,mode:String,choose:(String)->Unit,source:(Long)->U
             Panel(str(R.string.theme)) {
                 listOf("system" to R.string.system,"light" to R.string.light,"dark" to R.string.dark).forEach { (key,label) ->
                     FilterChip(mode==key, {choose(key)}, label={Text(str(label))},
-                        modifier=Modifier.fillMaxWidth().heightIn(min=48.dp))
+                        modifier=Modifier.fillMaxWidth().heightIn(min=GuideTokens.touch))
                 }
             }
         }
@@ -102,10 +105,12 @@ fun Settings(state:GuideState,mode:String,choose:(String)->Unit,source:(Long)->U
                 Text(str(R.string.version,BuildConfig.VERSION_NAME,BuildConfig.VERSION_CODE,
                     meta["content_version"] ?: unknown,meta["schema_version"] ?: unknown,
                     meta["source_cutoff"]?.takeUnless { it=="unknown" } ?: unknown,meta["coverage"] ?: unknown))
-                if (meta["preview"]=="upload_names") {
+                if (meta.containsKey("input_rows")) {
                     Text(str(R.string.preview_stats,meta["input_rows"].orEmpty(),meta["matched_rows"].orEmpty(),
                         meta["spec_rows"].orEmpty()))
-                    PreviewNote()
+                    if (meta.containsKey("preview")) PreviewNote() else Text(str(R.string.edition_note))
+                    Text(str(R.string.attribution),style=MaterialTheme.typography.bodyMedium)
+                    External(R.string.ogdl,"https://data.gov.tw/license")
                 }
                 Text(str(R.string.license))
             }
@@ -192,7 +197,27 @@ private fun Rule(rule:RegulatoryRule) {
 }
 
 @Composable
-fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates: LawDate,retry:()->Unit,open:(Long)->Unit) {
+fun UseLines(note: UseNote) {
+    val kind = when (note.kind) {
+        ExampleKind.tw -> R.string.tw_example
+        ExampleKind.ca -> R.string.ca_example
+        ExampleKind.us -> R.string.us_example
+        ExampleKind.`class` -> R.string.class_example
+        ExampleKind.process -> R.string.process_example
+    }
+    val emphasis = SpanStyle(color=MaterialTheme.colorScheme.primary, fontWeight=FontWeight.Bold)
+    for ((label, content) in listOf(R.string.effect to note.effect, kind to note.example)) {
+        val title = str(label)
+        Text(buildAnnotatedString {
+            withStyle(emphasis) { append(title) }
+            append("　")
+            append(content)
+        }, style=usageText)
+    }
+}
+
+@Composable
+fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates: LawDate,retry:()->Unit,category:Long?=null,open:(Long)->Unit) {
     val d=state.item
     val unknown=str(R.string.unknown)
     Page {
@@ -208,12 +233,39 @@ fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates
         item {
             Panel(d.additive.nameZh) {
                 Text(d.additive.nameEn ?: unknown)
-                Text(d.categories.joinToString(" · ") { "${it.scheme} ${it.nameZh}" }.ifBlank { unknown })
-                if (preview) PreviewNote() else Text(d.additive.summaryZh ?: unknown)
+                if (d.notes.isNotEmpty()) {
+                    d.notes.sortedByDescending { it.category == category }.forEach { note ->
+                        HorizontalDivider()
+                        Text(note.label, style=MaterialTheme.typography.titleMedium,
+                            color=MaterialTheme.colorScheme.primary)
+                        UseLines(note)
+                        Text(str(R.string.use_locator,note.position),style=MaterialTheme.typography.bodySmall,
+                            color=MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (note.source != 1L) TextButton({open(note.source)}) {
+                            Text(str(R.string.use_source, sources.find { it.id == note.source }?.authority ?: unknown))
+                        }
+                        note.cid?.let { ExternalFile(str(R.string.odor_source),
+                            "https://pubchem.ncbi.nlm.nih.gov/compound/$it#section=Odor") }
+                    }
+                    Text(str(R.string.use_note),style=MaterialTheme.typography.bodyMedium,
+                        color=MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    Text(d.categories.joinToString(" · ") { "${it.scheme} ${it.nameZh}" }.ifBlank { unknown })
+                    if (preview) PreviewNote() else Text(d.additive.summaryZh ?: unknown)
+                }
                 CopyButton(d.additive.nameZh)
             }
         }
-        if (preview) {
+        if (!preview) item {
+            Panel(str(R.string.identity)) {
+                if (d.aliases.isNotEmpty()) Text(d.aliases.joinToString("、") { it.alias })
+                val codes=d.codes.joinToString(" · ") { "${it.scheme} ${it.value}" }
+                Text(codes.ifBlank { unknown })
+                if (codes.isNotEmpty()) CopyButton(codes)
+                Text(str(R.string.code_note),style=MaterialTheme.typography.bodySmall)
+            }
+        }
+        if (preview || d.notes.isNotEmpty()) {
             val changes = book?.entries.orEmpty().filter { it.stableId == d.additive.stableId }
             if (book != null && changes.isNotEmpty()) {
                 amendmentDetails(book, changes, dates)
@@ -223,6 +275,19 @@ fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates
             item {
                 Panel(str(R.string.tw)) {
                     Text(str(R.string.unconfirmed_law))
+                    for (rule in d.rules.filter { r -> r.jurisdiction=="TW" && changes.none { it.key==r.sourceRecordKey } }) {
+                        var expanded by androidx.compose.runtime.saveable.rememberSaveable(rule.id) { mutableStateOf(false) }
+                        Text(rule.foodCategoryText,style=MaterialTheme.typography.titleMedium)
+                        Text(str(R.string.law_snapshot),style=MaterialTheme.typography.bodySmall)
+                        Text(rule.rawText.replace(Regex("(?<=[一-龥])\\n(?=[一-龥])"),""))
+                        rule.restrictions?.let { text ->
+                            OutlinedButton({expanded = !expanded}) {
+                                Text(str(if (expanded) R.string.hide_notes else R.string.rule_notes))
+                            }
+                            if (expanded) Text(text)
+                        }
+                    }
+                    d.refs.filter { it.fieldKey=="wording" }.forEach { Text(it.locator) }
                     val matches = d.refs.filter { it.fieldKey=="annex_name" || it.fieldKey=="annex_candidate" }
                     if (matches.isEmpty()) Text(str(R.string.no_annex))
                     else matches.forEach { Text(str(R.string.place,it.locator)) }
@@ -254,20 +319,12 @@ fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates
                 }
             }
         }
-        if (!preview) item {
-            Panel(str(R.string.identity)) {
-                Text(d.aliases.joinToString("、") { it.alias }.ifBlank { unknown })
-                val codes=d.codes.joinToString(" · ") { "${it.scheme} ${it.value}" }
-                Text(codes.ifBlank { unknown })
-                if (codes.isNotEmpty()) CopyButton(codes)
-            }
-        }
-        if (!preview) item { Panel(str(R.string.use)) {
+        if (!preview && d.notes.isEmpty()) item { Panel(str(R.string.use)) {
             Text(d.additive.functionExplanationZh ?: unknown)
             if (d.uses.isEmpty()) Text(unknown)
             d.uses.forEach { Text(listOfNotNull(it.foodExampleZh,it.explanationZh).joinToString(" · ")) }
         } }
-        if (!preview) for (tw in listOf(true,false)) item {
+        if (!preview) for (tw in (if (d.notes.isEmpty()) listOf(true,false) else listOf(false))) item {
             Panel(str(if (tw) R.string.tw else R.string.elsewhere)) {
                 val rules=d.rules.filter { (it.jurisdiction=="TW")==tw }
                 if (rules.isEmpty()) Text(unknown)
@@ -277,13 +334,25 @@ fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates
         item { Panel(str(R.string.health)) {
             if (d.claims.isEmpty()) Text("U · $unknown")
             d.claims.forEach { c ->
-                Text("${c.evidenceGrade} · ${c.topic}",fontWeight=FontWeight.Bold)
+                val confidence = when (c.evidenceGrade) {
+                    Grade.A -> R.string.grade_a
+                    Grade.B -> R.string.grade_b
+                    Grade.C -> R.string.grade_c
+                    Grade.D -> R.string.grade_d
+                    Grade.U -> R.string.grade_u
+                }
+                Text("${c.evidenceGrade} · ${str(confidence)} · ${c.topic}",fontWeight=FontWeight.Bold)
+                Text(str(R.string.opinion_note),style=MaterialTheme.typography.bodyMedium)
                 Text(c.claimZh)
                 Text(c.reasonZh)
-                Text(listOf(c.studyType,c.population ?: unknown,c.exposure ?: unknown,c.outcome ?: unknown).joinToString(" · "))
+                Text(listOfNotNull(c.studyType,c.population,c.exposure,c.outcome).joinToString(" · "))
                 Text(str(R.string.limitations,c.limitations))
                 Text(str(R.string.review,c.reviewer,dateOf(c.reviewedAt)))
-                d.citations.filter { it.claimId==c.id }.forEach { Text(str(R.string.place,it.locator)) }
+                d.citations.filter { it.claimId==c.id }.forEach { citation ->
+                    val date = sources.find { it.id==citation.sourceId }?.publishedDate ?: unknown
+                    Text(str(R.string.place,citation.locator))
+                    TextButton({open(citation.sourceId)}) { Text(str(R.string.assessment_source,date)) }
+                }
             }
             d.tags.forEach { Text(it.noteZh) }
             if (d.tags.any { it.tag==Tag.contains_sodium }) Text(str(R.string.tag_hint))
@@ -293,7 +362,7 @@ fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates
             if (d.adi.isEmpty()) Text(unknown)
             d.adi.forEach { a ->
                 Text("${a.authority} · ${a.assessmentDate ?: unknown}")
-                Text(str(when(a.status) {
+                if (a.status!=Adi.not_specified) Text(str(when(a.status) {
                     Adi.not_specified -> R.string.not_specified
                     Adi.not_allocated -> R.string.not_allocated
                     Adi.not_applicable -> R.string.not_applicable
@@ -301,10 +370,10 @@ fun DetailPage(state:DetailState,sources:List<Source>,book: AmendmentBook?,dates
                     Adi.numeric -> R.string.numeric
                     Adi.unknown -> R.string.unknown
                 }))
-                Text(a.rawText)
                 Text(a.interpretationZh)
                 Text(str(R.string.group,a.chemicalBasis ?: unknown))
-                Text(str(R.string.place,a.locator))
+                Text(str(R.string.place,a.locator),style=MaterialTheme.typography.bodyMedium)
+                if (a.status==Adi.numeric) Text(str(R.string.original_unit,a.rawText),style=MaterialTheme.typography.bodyMedium)
             }
             Text(str(R.string.adi_body))
         } }

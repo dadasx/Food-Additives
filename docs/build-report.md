@@ -1,5 +1,12 @@
 # Food Additive Guide 建置報告
 
+## 2026-12-31（台灣）　GitHub 預發布驗證
+
+[預發布頁](https://github.com/dadasx/Food-Additives/releases/tag/v1.0.0-rc.1) 對應標籤 v1.0.0-rc.1、原始碼 030006fc7a4abd8602dcf37a26bbb8d6a8ad7587。共 182 個檔案，依 Git 屬性檢出後均與先前驗收的原始碼包相同。沿用下方已驗收的 Debug 成品，未重編或更換簽章。
+
+- GitHub 附件主機回覆 HTTP 401，改沿用[版本下載分支](https://github.com/dadasx/Food-Additives/tree/downloads-v1.0.0-rc.1)（b962eb7eb78ec96210d29d9f5cbea40a9858b717）。預發布頁首直接連到 [APK](https://raw.githubusercontent.com/dadasx/Food-Additives/downloads-v1.0.0-rc.1/FoodAdditiveGuide-v1.0.0-rc.1-debug.apk) 和 [SHA256SUMS.txt](https://raw.githubusercontent.com/dadasx/Food-Additives/downloads-v1.0.0-rc.1/SHA256SUMS.txt)。未上傳未簽章的 Release。
+- GitHub API 確認 prerelease=true、draft=false。公開頁、APK 及校驗檔皆回覆 HTTP 200。下載後以 cmp、sha256sum -c SHA256SUMS.txt 比對成功。從專案根目錄執行 python3 tools/check_apk.py dist/github/v1.0.0-rc.1/retrieved/FoodAdditiveGuide-v1.0.0-rc.1-debug.apk 通過。憑證與 preview.2 相同，安裝測試和未完成條件見[測試報告](test-report.md)。
+
 ## 2026-12-30（台灣）　1.0.0-rc.1　10003
 
 基準 468a49f 的未提交工作樹。com.foodadditiveguide.app，minSdk 26、compileSdk 與 targetSdk 36，JDK 17、Gradle 8.13、Build Tools 35.0.0。沿用已鎖定的相依套件。原始碼包可直接用已附的 Room 資產編譯，不含下載的 SDK、私鑰或外部原始論文。

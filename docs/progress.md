@@ -2,7 +2,7 @@
 
 ## 2026-12-30（台灣）　1.0.0-rc.1　P01–P06
 
-基準 468a49f 未提交工作樹。狀態 PARTIAL，正式發行 BLOCKED。此次補齊 V1.0 既有資料、檢索及驗收，沒有發行至 GitHub 或商店。
+以 468a49f 為基準完成資料、檢索及驗收。台灣時間 2026-12-31 依使用者要求將原始碼 [030006f](https://github.com/dadasx/Food-Additives/tree/v1.0.0-rc.1) 和測試簽章 APK [發布為 GitHub 預發布版](https://github.com/dadasx/Food-Additives/releases/tag/v1.0.0-rc.1)。正式版仍為 BLOCKED，未提交商店。下載驗證見[建置報告](build-report.md)。
 
 | 階段 | 變更與查核 | 結果 |
 |---|---|---|

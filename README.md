@@ -2,6 +2,10 @@
 
 離線查詢每種添加物的作用與使用例子、按分類瀏覽，並依產品日期查閱台灣食品添加物修正條文。適用 Android 8.0 以上。
 
+**[下載 Android 預發布版 APK（1.0.0-rc.1）](https://raw.githubusercontent.com/dadasx/Food-Additives/downloads-v1.0.0-rc.1/FoodAdditiveGuide-v1.0.0-rc.1-debug.apk)**　·　[預發布說明](https://github.com/dadasx/Food-Additives/releases/tag/v1.0.0-rc.1)　·　[SHA-256 校驗檔](https://raw.githubusercontent.com/dadasx/Food-Additives/downloads-v1.0.0-rc.1/SHA256SUMS.txt)　·　[測試報告](docs/test-report.md)
+
+本版供安裝測試，使用與 preview.2 相同的 Android SDK Debug 憑證，可直接更新同簽章舊版。APK 放在[版本下載分支](https://github.com/dadasx/Food-Additives/tree/downloads-v1.0.0-rc.1)。手機請點上方 APK 連結，GitHub 的 Source code 壓縮檔供開發使用。
+
 **候選版 1.0.0-rc.1（10003）** 已收錄 804 筆用途、台灣附表一原文和 73 組名稱的 EFSA 評估摘錄。試搜「黃原膠」「沙拉醬」「Ｅ２５０」「INS 471」或「TW 16-002」。搜尋卡會顯示作用及食品或加工例子，詳情可查各項來源和限制。
 
 [資料版本、授權與待驗收項目](docs/edition-rc1.md) · [用途與評估](data/reports/assessments.csv) · [分期施行](data/reports/amendment-dates.csv) · [附表差異](data/reports/annex-review.csv)
@@ -11,10 +15,6 @@
   <img src="docs/screenshots/rc/detail.png" width="23%" alt="用途來源和台灣法規分開閱讀">
   <img src="docs/screenshots/rc/wide.png" width="51%" alt="寬視窗清單和詳情並列">
 </p>
-
-**[下載先前公開版 preview.2 APK](https://raw.githubusercontent.com/dadasx/Food-Additives/downloads-v1.0.0-preview.2/FoodAdditiveGuide-v1.0.0-preview.2-debug.apk)**　·　[版本說明與校驗檔](https://github.com/dadasx/Food-Additives/releases/tag/v1.0.0-preview.2)　·　[測試報告](docs/test-report.md)
-
-1.0.0-preview.2（10001）以 SDK Debug 憑證簽署。可覆蓋相同憑證的上一版，正式資料審核尚未完成。
 
 ## 怎麼查修正前後的規定
 
